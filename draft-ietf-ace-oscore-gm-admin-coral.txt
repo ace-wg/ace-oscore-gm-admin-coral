@@ -5,7 +5,7 @@
 ACE Working Group                                              M. Tiloca
 Internet-Draft                                                R. Höglund
 Intended status: Standards Track                                 RISE AB
-Expires: 30 December 2026                                   28 June 2026
+Expires: 28 June 2027                                   25 December 2026
 
 
   Using the Constrained RESTful Application Language (CoRAL) with the
@@ -18,13 +18,14 @@ Abstract
    can be secured using Group Object Security for Constrained RESTful
    Environments (Group OSCORE).  A Group Manager is responsible to
    handle the joining of new group members, as well as to manage and
-   distribute the group keying material.  The Group Manager can provide
-   a RESTful admin interface that allows an Administrator entity to
-   create and delete OSCORE groups, as well as to retrieve and update
-   their configuration.  This document specifies how an Administrator
-   interacts with the admin interface at the Group Manager by using the
-   Constrained RESTful Application Language (CoRAL).  The ACE framework
-   for Authentication and Authorization is used to enforce
+   distribute the group keying material.  The Group Manager can also
+   provide a RESTful admin interface that allows an Administrator entity
+   to create and delete OSCORE groups, as well as to retrieve and update
+   their configuration.  This document considers the Group Manager based
+   on the Authentication and Authorization for Constrained Environments
+   (ACE) framework and specifies how an Administrator interacts with the
+   admin interface at the Group Manager by using the Constrained RESTful
+   Application Language (CoRAL).  The ACE framework is used to enforce
    authentication and authorization of the Administrator at the Group
    Manager.  Protocol-specific transport profiles of ACE are used to
    achieve communication security, proof of possession, and server
@@ -57,7 +58,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 December 2026.
+   This Internet-Draft will expire on 28 June 2027.
 
 Copyright Notice
 
@@ -86,7 +87,7 @@ Table of Contents
    4.  Getting Access to the Group Manager
      4.1.  Multiple Administrators for the Same OSCORE Group
    5.  Group Configurations
-     5.1.  Group Configuration Representation
+     5.1.  Group-Configuration Representation
        5.1.1.  Configuration Parameters
        5.1.2.  Status Parameters
      5.2.  Default Values
@@ -116,67 +117,69 @@ Table of Contents
      A.2.  Compacting Values of the rt= Target Attribute with Packed
            CBOR
    Appendix B.  Document Updates
-     B.1.  Version -05 to -06
-     B.2.  Version -04 to -05
-     B.3.  Version -03 to -04
-     B.4.  Version -02 to -03
-     B.5.  Version -01 to -02
-     B.6.  Version -00 to -01
-     B.7.  Version -00
+     B.1.  Version -06 to -07
+     B.2.  Version -05 to -06
+     B.3.  Version -04 to -05
+     B.4.  Version -03 to -04
+     B.5.  Version -02 to -03
+     B.6.  Version -01 to -02
+     B.7.  Version -00 to -01
+     B.8.  Version -00
    Acknowledgments
    Authors' Addresses
 
 1.  Introduction
 
    The Constrained Application Protocol (CoAP) [RFC7252] can also be
-   used for group communication [I-D.ietf-core-groupcomm-bis], where
-   messages are exchanged between members of a group (e.g., over IP
-   multicast).  Applications relying on CoAP can achieve end-to-end
-   security at the application layer by using Object Security for
-   Constrained RESTful Environments (OSCORE) [RFC8613] and especially
-   Group OSCORE [I-D.ietf-core-oscore-groupcomm] in group communication
-   scenarios.
+   used for group communication [RFC10020], where messages are exchanged
+   between members of a group (e.g., over IP multicast).  Applications
+   relying on CoAP can achieve end-to-end security at the application
+   layer by using Object Security for Constrained RESTful Environments
+   (OSCORE) [RFC8613] and especially Group Object Security for
+   Constrained RESTful Environments (Group OSCORE) [RFC10021] in group
+   communication scenarios.
 
    When group communication for CoAP is protected with Group OSCORE,
    nodes are required to explicitly join the correct OSCORE group.  To
    this end, a joining node interacts with a Group Manager entity
-   responsible for that group, and it retrieves from the Group Manager
-   the required keying material to securely communicate with other group
-   members using Group OSCORE.
+   responsible for that group, and it retrieves the required keying
+   material from the Group Manager to securely communicate with other
+   group members using Group OSCORE.
 
    The method in [I-D.ietf-ace-key-groupcomm-oscore] specifies how nodes
-   can join an OSCORE group through the respective Group Manager.  Such
-   a method builds on the ACE framework for Authentication and
-   Authorization [RFC9200], so ensuring a secure joining process as well
-   as authentication and authorization of joining nodes (clients) at the
-   Group Manager (resource server).
+   can join an OSCORE group through the respective Group Manager.  That
+   method builds on the Authentication and Authorization for Constrained
+   Environments (ACE) framework [RFC9200], so ensuring a secure joining
+   process as well as authentication and authorization of joining nodes
+   (Clients) at the Group Manager (Resource Server).
 
    Furthermore, [I-D.ietf-ace-oscore-gm-admin] specifies a RESTful admin
-   interface at the Group Manager, which is intended for an
-   Administrator as a separate entity external to the Group Manager and
-   its application.  The interface allows the Administrator to create
+   interface at the Group Manager that is intended for an Administrator
+   as a separate entity external to the Group Manager and its
+   application.  The admin interface allows the Administrator to create
    and delete OSCORE groups, as well as to configure and update their
    configuration.
 
-   This document builds on [I-D.ietf-ace-oscore-gm-admin] and specifies
-   how an Administrator interacts with the same RESTful admin interface
-   by using the Constrained RESTful Application Language (CoRAL)
-   [I-D.ietf-core-coral].  Compared to [I-D.ietf-ace-oscore-gm-admin],
-   there is no change in the admin interface and its operations, nor in
-   the way the group configurations are organized and represented.
+   This document specifies how an Administrator uses the Constrained
+   RESTful Application Language (CoRAL) [I-D.ietf-core-coral] to
+   interact with the RESTful admin interface specified in
+   [I-D.ietf-ace-oscore-gm-admin].  No changes are introduced in the
+   admin interface and its operations, or in the way the group
+   configurations are organized and represented.
 
    Interaction examples using Packed CBOR [I-D.ietf-cbor-packed] are
-   provided and are expressed in CBOR diagnostic notation as defined in
-   Section 8 of [RFC8949] and Appendix G of [RFC8610].  Section 1.2
-   provides the notation and assumptions used in the examples.
+   provided and are expressed in CBOR extended diagnostic notation as
+   defined in Section 8 of [RFC8949] and Appendix G of [RFC8610]
+   ("diagnostic notation").  Section 1.2 provides the notation and
+   assumptions used in the examples.
 
    The ACE framework is used to ensure authentication and authorization
-   of the Administrator (client) at the Group Manager (resource server).
+   of the Administrator (Client) at the Group Manager (Resource Server).
    In order to achieve communication security, proof of possession, and
    server authentication, the Administrator and the Group Manager
-   leverage protocol-specific transport profiles of ACE, such as
-   [RFC9202] or [RFC9203].  These also include possible forthcoming
-   transport profiles that comply with the requirements in Appendix C of
+   leverage protocol-specific transport profiles of ACE (e.g., [RFC9202]
+   and [RFC9203]).  These include also possible forthcoming transport
+   profiles that comply with the requirements in Appendix C of
    [RFC9200].
 
 1.1.  Terminology
@@ -194,49 +197,45 @@ Table of Contents
       [I-D.ietf-cbor-packed], and CBOR Object Signing and Encryption
       (COSE) [RFC9052][RFC9053].
 
-   *  The Constrained RESTful Application Language (CoRAL)
-      [I-D.ietf-core-coral] and Constrained Resource Identifiers (CRIs)
-      [I-D.ietf-core-href].
+   *  CoRAL [I-D.ietf-core-coral] and Constrained Resource Identifiers
+      (CRIs) [I-D.ietf-core-href].
 
-   *  CoAP [RFC7252], also in group communication scenarios
-      [I-D.ietf-core-groupcomm-bis].  These especially include the
-      concepts below:
+   *  CoAP [RFC7252], also in group communication scenarios [RFC10020].
+      These especially include the concepts below:
 
-      -  "Application group", as a set of CoAP nodes that share a common
+      -  "Application group" as a set of CoAP nodes that share a common
          set of resources.
 
-      -  "Security group", as a set of CoAP nodes that share the same
+      -  "Security group" as a set of CoAP nodes that share the same
          security material and use it to protect and verify exchanged
          messages.
 
    *  The security protocols OSCORE [RFC8613] and Group OSCORE
-      [I-D.ietf-core-oscore-groupcomm].  These especially include the
-      concepts below:
+      [RFC10021].  These especially include the following concepts:
 
       -  Group Manager, as the entity responsible for a set of OSCORE
          groups where communications among members are secured using
-         Group OSCORE.  An OSCORE group is used as the security group
-         for one or many application groups.
+         Group OSCORE.  An OSCORE group is used as a security group for
+         one or many application groups.
 
-      -  Authentication credential, as the set of information associated
-         with an entity, including that entity's public key and
-         parameters associated with the public key.  Examples of
+      -  Authentication credential as the information associated with an
+         entity, including that entity's public key and parameters
+         associated with the public key.  Examples of formats of
          authentication credentials are CBOR Web Tokens (CWTs) and CWT
          Claims Sets (CCSs) [RFC8392], X.509 certificates [RFC5280], and
          C509 certificates [I-D.ietf-cose-cbor-encoded-cert].
 
-   *  The ACE framework for Authentication and Authorization [RFC9200].
-      The terminology for entities in the considered architecture is
-      defined in OAuth 2.0 [RFC6749].  In particular, this includes
-      client (C), resource server (RS), and authorization server (AS).
+   *  The ACE framework [RFC9200].  The terminology for entities in the
+      considered architecture is defined in OAuth 2.0 [RFC6749].  In
+      particular, this includes Client (C), Resource Server (RS), and
+      Authorization Server (AS).
 
    *  The management of keying material for groups in ACE [RFC9594] and
       specifically for OSCORE groups
       [I-D.ietf-ace-key-groupcomm-oscore].  These include the concept of
-      group-membership resource hosted by the Group Manager.  Candidate
-      group members access such a resource to join the OSCORE group,
-      while current group members can access it to retrieve updated
-      keying material.
+      a group-membership resource hosted by the Group Manager that new
+      members access to join the OSCORE group, and that current members
+      can access to retrieve updated keying material.
 
    Readers are also expected to be familiar with the terms and concepts
    used in [I-D.ietf-ace-oscore-gm-admin], with particular reference to
@@ -244,23 +243,24 @@ Table of Contents
    "group-configuration resource".
 
    Like in [I-D.ietf-ace-oscore-gm-admin], this document uses /manage as
-   the url-path of the group-collection resource at the Group Manager
-   when providing examples; implementations can use a different url-
-   path.  Building on that, this document uses /manage/GROUPNAME as the
-   url-path of a group-configuration resource; implementations are not
-   required to use this name and can define their own instead.
+   the url-path of the group-collection resource at the Group Manager;
+   implementations can use a different url-path.  Building on that, this
+   document uses /manage/GROUPNAME as the url-path of the group-
+   configuration resource at the Group Manager that is associated with
+   an OSCORE group with group name GROUPNAME; implementations are not
+   required to use this same construct and can define their own instead.
 
    Note that the term "endpoint" is used here following its OAuth
    definition [RFC6749], aimed at denoting resources such as /token and
-   /introspect at the AS, and /authz-info at the RS.  The CoAP
+   /introspect at the AS and /authz-info at the RS.  The CoAP
    definition, which is "[a]n entity participating in the CoAP protocol"
    [RFC7252], is not used in this document.
 
 1.2.  Notation and Assumptions in Examples
 
    As per Section 2.4 of [I-D.ietf-core-coral], CoRAL expresses Uniform
-   Resource Identifiers (URIs) [RFC3986] as Constrained Resource
-   Identifier (CRI) references [I-D.ietf-core-href].
+   Resource Identifiers (URIs) [RFC3986] as CRI references
+   [I-D.ietf-core-href].
 
    Examples in this document use the following notation.
 
@@ -270,8 +270,7 @@ Table of Contents
 
    *  'core.osc.gconf' stands for http://coreapps.org/core.osc.gconf
 
-   *  'linkformat' stands for http://www.iana.org/assignments/
-      linkformat/
+   *  'linkformat' stands for http://www.iana.org/assignments/linkformat
 
       This URI is to be defined with IANA, together with other URIs that
       build on it through further path segments, e.g.,
@@ -281,16 +280,17 @@ Table of Contents
 
    *  The path segment SEG1 is the name of a web link target attribute.
 
-      Names of target attributes used in Link Format [RFC6690] are
-      expected to be coordinated through the "Target Attributes"
-      registry [IANA.Target.Attributes].
+      Names of target attributes used in the CoRE Link Format [RFC6690]
+      are expected to be coordinated through the "Target Attributes"
+      registry [Target.Attributes].
 
    *  The path segment SEG2 is the value of the target attribute.
 
-   The application-extension identifier "cri" defined in Section 3.6 of
-   [I-D.ietf-cbor-edn-literals] is used to notate a Concise Diagnostic
-   Notation (CDN) literal for a CRI or CRI reference.  This format is
-   not expected to be sent over the network.
+   The notation cri'X' is used to denote a CRI (reference) corresponding
+   to the URI (reference) X, i.e., a CRI (reference) that can be
+   converted to the URI (reference) X using the procedure defined in
+   Section 6.1 of [I-D.ietf-core-href].  This format is not expected to
+   be sent over the network.
 
    Packed CBOR [I-D.ietf-cbor-packed] is also used, thus reducing
    representation size.  Examples in this document especially refer to
@@ -311,7 +311,7 @@ Table of Contents
    [I-D.ietf-ace-oscore-gm-admin], which is based on a group-collection
    resource and multiple group-configuration resources.
 
-   When accessing such resources, the Administrator relies on the same
+   When accessing those resources, the Administrator relies on the same
    interface defined in Section 6 of [I-D.ietf-ace-oscore-gm-admin], for
    which differences that apply when using CoRAL are compiled in
    Section 6 of this document.
@@ -323,15 +323,16 @@ Table of Contents
    resources.
 
    Each group configuration is represented as a top-level link element,
-   with the URI of the group-configuration resource as link target and
-   with http://coreapps.org/core.osc.gcoll#item as relation type.
+   with the URI of the group-configuration resource as the link target
+   and with http://coreapps.org/core.osc.gcoll#item as the relation
+   type.
 
 2.3.  Discovery
 
    The Administrator can discover the group-collection resource from a
    Resource Directory (see, for instance, [I-D.hartke-t2trg-coral-reef])
-   or from /.well-known/core, by using the resource type
-   "core.osc.gcoll" registered in Section 11.3 of
+   or from the resource /.well-known/core at the Group Manager, by using
+   the resource type "core.osc.gcoll" registered in Section 11.3 of
    [I-D.ietf-ace-oscore-gm-admin].
 
    The Administrator can discover group-configuration resources for the
@@ -364,8 +365,8 @@ Table of Contents
    the AS (/introspect endpoint) can be secured by different means, for
    instance using DTLS [RFC9147] or OSCORE [RFC8613].  Further details
    on how the AS secures communications (with the Administrator and the
-   Group Manager) depend on the transport profile of ACE used, and they
-   are out of the scope of this document.
+   Group Manager) depend on the transport profile of ACE used and are
+   out of the scope of this document.
 
    The Administrator requests access to the Group Manager as per Steps
    1-3 in Section 4 of [I-D.ietf-ace-oscore-gm-admin].
@@ -379,10 +380,10 @@ Table of Contents
 4.1.  Multiple Administrators for the Same OSCORE Group
 
    What is defined in Section 4.1 of [I-D.ietf-ace-oscore-gm-admin] also
-   holds for this document, with the following difference.
+   applies to this document, with the following difference.
 
-   The Administrator performs administrative operations at the Group
-   Manager not as defined in Section 6 of
+   The Administrator does not perform administrative operations at the
+   Group Manager as defined in Section 6 of
    [I-D.ietf-ace-oscore-gm-admin], but instead as defined in Section 6
    of this document.
 
@@ -390,7 +391,7 @@ Table of Contents
 
    A group configuration consists of a set of parameters.
 
-5.1.  Group Configuration Representation
+5.1.  Group-Configuration Representation
 
    The same group configuration representation defined in Section 5.1 of
    [I-D.ietf-ace-oscore-gm-admin] is used, as including configuration
@@ -414,9 +415,9 @@ Table of Contents
 6.  Interactions with the Group Manager
 
    The same as defined in Section 6 of [I-D.ietf-ace-oscore-gm-admin]
-   holds, with the following differences.
+   applies, with the following differences.
 
-   *  The Content-Format in messages containing a payload is set to
+   *  The Content-Format of messages that convey a payload is set to
       "application/coral+cbor", which is registered in Section 7.2 of
       [I-D.ietf-core-coral].
 
@@ -452,9 +453,9 @@ Table of Contents
    at the Group Manager.
 
    The same as defined in Section 6.1 of [I-D.ietf-ace-oscore-gm-admin]
-   holds.
+   applies.
 
-   An example of message exchange is shown below.
+   An example of a message exchange is shown below.
 
    => 0.01 GET
       Uri-Path: "manage"
@@ -492,7 +493,7 @@ Table of Contents
    that fully match a set of specified filter criteria.
 
    The same as defined in Section 6.2 of [I-D.ietf-ace-oscore-gm-admin]
-   holds, with the following differences.
+   applies, with the following differences.
 
    *  The filter criteria are specified in the request payload with top-
       level link elements, each of which corresponds to an entry of the
@@ -508,7 +509,7 @@ Table of Contents
       are the ones admitted for the corresponding labels in the POST
       request for creating a group configuration (see Section 6.3).
 
-   An example of message exchange is shown below.
+   An example of a message exchange is shown below.
 
    => 0.05 FETCH
       Uri-Path: "manage"
@@ -554,7 +555,7 @@ Table of Contents
    resource, in order to create a new OSCORE group at the Group Manager.
 
    The same as defined in Section 6.3 of [I-D.ietf-ace-oscore-gm-admin]
-   holds, with the following differences.
+   applies, with the following differences.
 
    *  In the request payload, each link element corresponds to an entry
       of the group configuration (see Section 5.1), with the exception
@@ -564,25 +565,40 @@ Table of Contents
       from the status parameters is included as a separate element with
       name 'app_group'.
 
-   *  The Group Manager MUST respond with a 4.00 (Bad Request) response
-      if any link element is specified multiple times in the payload of
-      the POST request, with the exception of the 'app_group' link
-      element.
+   *  The Group Manager MUST respond with a 4.00 (Bad Request) error
+      response if any link element is specified multiple times in the
+      payload of the POST request, with the exception of the 'app_group'
+      link element.
 
-   *  The response payload includes one link element for each specified
-      parameter, with the exception of non-empty structured parameters.
+   *  The response payload includes one link element for each parameter
+      specified in the response, with the exception of non-empty
+      structured parameters.
 
-   *  In the response payload, each element of the 'app_groups' array
-      from the status parameters is included as a separate element with
-      name 'app_group'.
+   *  If the 'app_groups' array from the status parameters is specified
+      in the response, each element of the 'app_groups' array is
+      included in the response payload as a separate element with name
+      'app_group'.
 
    *  If the Administrator performs the registration of the group-
       membership resource to a Resource Directory on behalf of the Group
       Manager, then the names of the application groups using the OSCORE
-      group MUST take the values possibly specified by the different
-      'app_group' link elements in the POST request.
+      group are determined as follows:
 
-   An example of message exchange is shown below.
+      -  If the response to the POST request specifies 'app_group' link
+         elements, the names of the application groups are the values of
+         those link elements.
+
+      -  If the response to the POST request does not specify
+         'app_group' link elements and the POST request specifies
+         'app_group' link elements, the names of the application groups
+         are the values of the 'app_group' link elements specified in
+         the POST request.
+
+      -  If 'app_group' link elements are specified neither in the POST
+         request nor in the corresponding response, no names of
+         application groups are specified.
+
+   An example of a message exchange is shown below.
 
    => 0.02 POST
       Uri-Path: "manage"
@@ -614,7 +630,7 @@ Table of Contents
       [
         [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
         [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-         cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+         cri'coap://[2001:db8::ab]/ace-group/gp4'],
         [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
          cri'coap://as.example.com/token']
       ]
@@ -629,7 +645,7 @@ Table of Contents
    configuration of that group.
 
    The same as defined in Section 6.4 of [I-D.ietf-ace-oscore-gm-admin]
-   holds, with the following differences.
+   applies, with the following differences.
 
    *  The response payload includes one link element for each entry of
       the group configuration (see Section 5.1), with the exception of
@@ -638,7 +654,7 @@ Table of Contents
    *  Each element of the 'app_groups' array from the status parameters
       is included as a separate link element with name 'app_group'.
 
-   An example of message exchange is shown below.
+   An example of a message exchange is shown below.
 
    => 0.01 GET
       Uri-Path: "manage"
@@ -651,10 +667,10 @@ Table of Contents
 
       [
         [2, 6(26) / item 68 for core.osc.gconf:#hkdf /, 5],
-        [2, 6(-27) / item 69 for core.osc.gconf:#cred_fmt /, 33],
+        [2, 6(-27) / item 69 for core.osc.gconf:#cred_fmt /, 14],
         [2, 6(27) / item 70 for core.osc.gconf:#group_mode /, true],
         [2, 6(-28) / item 71 for core.osc.gconf:#gp_enc_alg /, 10],
-        [2, 6(28) / item 72 for core.osc.gconf:#sign_alg /, -8],
+        [2, 6(28) / item 72 for core.osc.gconf:#sign_alg /, -19],
         [2, 6(29) / item 74 for
          core.osc.gconf:#sign_params.alg_capab.key_type /, 1],
         [2, 6(-30) / item 75 for
@@ -669,7 +685,7 @@ Table of Contents
         [2, 6(33) / item 82 for
          core.osc.gconf:#ecdh_params.key_type_capab.key_type /, 1],
         [2, 6(-34) / item 83 for
-         core.osc.gconf:#ecdh_params.key_type_capab.curve /, 6],
+         core.osc.gconf:#ecdh_params.key_type_capab.curve /, 4],
         [2, 6(34) / item 84 for core.osc.gconf:#det_req /, false],
         [2, 6(35) / item 86 for core.osc.gconf:#rt /, "core.osc.gconf"],
         [2, 6(-36) / item 87 for core.osc.gconf:#active /, true],
@@ -677,14 +693,19 @@ Table of Contents
         [2, 6(-37) / item 89 for core.osc.gconf:#group_description /,
          "rooms 1 and 2"],
         [2, 6(37) / item 90 for core.osc.gconf:#ace_groupcomm_profile /,
-         "coap_group_oscore_app"],
+         1],
         [2, 6(-38) / item 91 for core.osc.gconf:#max_stale_sets /, 3],
-        [2, 6(38) / item 92 for core.osc.gconf:#exp /, 1360289224],
+        [2, 6(38) / item 92 for core.osc.gconf:#exp /, 1924991999],
         [2, 6(-39) / item 93 for core.osc.gconf:#gid_reuse /, false],
         [2, 6(39) / item 94 for core.osc.gconf:#app_group /, "room 1"],
         [2, 6(39) / item 94 for core.osc.gconf:#app_group /, "room 2"],
         [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-         cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+         cri'coap://[2001:db8::ab]/ace-group/gp4'],
+        [2, 6(42) / item 100 for
+         core.osc.gconf:#group_policies.key_update_check_interval /,
+         3600],
+        [2, 6(-43) / item 101 for
+         core.osc.gconf:#group_policies.expiration_delta /, 0],
         [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
          cri'coap://as.example.com/token']
       ]
@@ -699,7 +720,7 @@ Table of Contents
    configuration of that group.
 
    The same as defined in Section 6.5 of [I-D.ietf-ace-oscore-gm-admin]
-   holds, with the following differences.
+   applies, with the following differences.
 
    *  The request payload includes one link element for each requested
       configuration parameter or status parameter of the current group
@@ -712,15 +733,15 @@ Table of Contents
       parameter.
 
    *  The response payload includes the requested configuration
-      parameters and status parameters, and is formatted like the
-      response payload of a GET request to a group-configuration
-      resource (see Section 6.4).
+      parameters and status parameters and is formatted like the payload
+      of a 2.05 (Content) response sent in reply to a GET request to a
+      group-configuration resource (see Section 6.4).
 
       If the request payload specifies a parameter that is not included
-      in the group configuration, then the response payload MUST NOT
-      include a corresponding link element.
+      in the group configuration of the OSCORE group, then the response
+      payload MUST NOT include a corresponding link element.
 
-   An example of message exchange is shown below.
+   An example of a message exchange is shown below.
 
    => 0.05 FETCH
       Uri-Path: "manage"
@@ -770,10 +791,23 @@ Table of Contents
    *  If the Administrator updates the registration of the group-
       membership resource in the Resource Directory on behalf of the
       Group Manager, then the names of the application groups using the
-      OSCORE group MUST take the values possibly specified by the
-      different 'app_group' link elements in the POST request.
+      OSCORE group are determined as follows:
 
-   An example of message exchange is shown below.
+      -  If the response to the POST request specifies 'app_group' link
+         elements, the names of the application groups are the values of
+         those link elements.
+
+      -  If the response to the POST request does not specify
+         'app_group' link elements and the POST request specifies
+         'app_group' link elements, the names of the application groups
+         are the values of the 'app_group' link elements specified in
+         the POST request.
+
+      -  If 'app_group' link elements are specified neither in the POST
+         request nor in the corresponding response, no names of
+         application groups are specified.
+
+   An example of a message exchange is shown below.
 
    => 0.02 POST
       Uri-Path: "manage"
@@ -795,7 +829,7 @@ Table of Contents
       [
         [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
         [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-         cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+         cri'coap://[2001:db8::ab]/ace-group/gp4'],
         [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
          cri'coap://as.example.com/token']
       ]
@@ -803,12 +837,12 @@ Table of Contents
 6.6.1.  Effects on Joining Nodes
 
    The same as defined in Section 6.6.1 of
-   [I-D.ietf-ace-oscore-gm-admin] holds.
+   [I-D.ietf-ace-oscore-gm-admin] applies.
 
 6.6.2.  Effects on the Group Members
 
    The same as defined in Section 6.6.2 of
-   [I-D.ietf-ace-oscore-gm-admin] holds.
+   [I-D.ietf-ace-oscore-gm-admin] applies.
 
 6.7.  Selective Update of a Group Configuration
 
@@ -835,17 +869,18 @@ Table of Contents
          of an application group to add to the 'app_groups' status
          parameter.  This link element can be included multiple times.
 
-      The Group Manager MUST respond with a 4.00 (Bad Request) response,
-      if the request payload includes any 'app_group' link element
-      together with any 'app_group_del' and/or 'app_group_add' link
-      element.
+      The Group Manager MUST respond with a 4.00 (Bad Request) error
+      response if the request payload includes any 'app_group' link
+      element together with any 'app_group_del' and/or 'app_group_add'
+      link element.
 
-   *  The Group Manager MUST respond with a 4.00 (Bad Request) response,
-      if the request payload includes no link elements.
+   *  The Group Manager MUST respond with a 4.00 (Bad Request) error
+      response if the request payload includes no link elements.
 
    *  When the request uses specifically the iPATCH method, the Group
-      Manager MUST respond with a 4.00 (Bad Request) response, if any
-      link element 'app_group_del' and/or 'app_group_add' is included.
+      Manager MUST respond with a 4.00 (Bad Request) error response if
+      any link element 'app_group_del' and/or 'app_group_add' is
+      included.
 
    *  When updating the 'app_groups' status parameter by difference, the
       Group Manager:
@@ -858,7 +893,7 @@ Table of Contents
          application groups specified in the different 'app_group_add'
          link elements.
 
-   An example of message exchange is shown below.
+   An example of a message exchange is shown below.
 
  => 0.06 PATCH
     Uri-Path: "manage"
@@ -883,7 +918,7 @@ Table of Contents
     [
       [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
       [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-       cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+       cri'coap://[2001:db8::ab]/ace-group/gp4'],
       [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
        cri'coap://as.example.com/token']
     ]
@@ -891,12 +926,12 @@ Table of Contents
 6.7.1.  Effects on Joining Nodes
 
    The same as defined in Section 6.7.1 of
-   [I-D.ietf-ace-oscore-gm-admin] holds.
+   [I-D.ietf-ace-oscore-gm-admin] applies.
 
 6.7.2.  Effects on the Group Members
 
    The same as defined in Section 6.7.2 of
-   [I-D.ietf-ace-oscore-gm-admin] holds.
+   [I-D.ietf-ace-oscore-gm-admin] applies.
 
 6.8.  Delete a Group Configuration
 
@@ -908,51 +943,37 @@ Table of Contents
    group.
 
    The same as defined in Section 6.8 of [I-D.ietf-ace-oscore-gm-admin]
-   holds.
+   applies.
 
 6.8.1.  Effects on the Group Members
 
    The same as defined in Section 6.8.1 of
-   [I-D.ietf-ace-oscore-gm-admin] holds.
+   [I-D.ietf-ace-oscore-gm-admin] applies.
 
 7.  Support of Top-Level Link Elements
 
    Consistent with Section 7 of [I-D.ietf-ace-oscore-gm-admin], the
-   following holds for the Group Manager.
+   following applies for the Group Manager and the Administrator.
 
    *  It MUST support the top-level link elements
       'ace_groupcomm_profile', 'exp', and 'group_policies' corresponding
       to the ACE Groupcomm Parameters defined in Section 8 of [RFC9594].
 
-      This is consistent with what is defined in Section 8 of [RFC9594]
-      for the Key Distribution Center (KDC), of which the Group Manager
-      defined in [I-D.ietf-ace-key-groupcomm-oscore] is a specific
-      instance.
+      For the Group Manager, this is consistent with what is defined in
+      Section 8 of [RFC9594] for the Key Distribution Center (KDC), of
+      which the Group Manager defined in
+      [I-D.ietf-ace-key-groupcomm-oscore] is a specific instance.
 
    *  It MUST support the top-level link elements corresponding to all
       the parameters listed in Section 7 of
       [I-D.ietf-ace-oscore-gm-admin], with the exception of
-      'app_groups_diff' that MUST be supported only if the Group Manager
-      supports the selective update of a group configuration (see
-      Section 6.7).
+      'conf_filter' and 'app_groups_diff'.
 
-   The following holds for an Administrator.
+   *  It MUST support the top-level link elements 'app_group'.
 
-   *  It MUST support the top-level link elements
-      'ace_groupcomm_profile', 'exp', and 'group_policies' corresponding
-      to the ACE Groupcomm Parameters defined in Section 8 of [RFC9594].
-
-   *  It MUST support the top-level link elements corresponding to all
-      the parameters listed in Section 7 of
-      [I-D.ietf-ace-oscore-gm-admin], with the following exceptions.
-
-      -  'conf_filter', which MUST be supported only if the
-         Administrator supports the partial retrieval of a group
-         configuration by filters (see Section 6.5).
-
-      -  'app_groups_diff', which MUST be supported only if the
-         Administrator supports the selective update of a group
-         configuration (see Section 6.7).
+   *  It MUST support the top-level link elements 'app_group_del' and
+      'app_group_add' if it supports the selective update of a group
+      configuration (see Section 6.7).
 
 8.  Error Identifiers
 
@@ -964,14 +985,14 @@ Table of Contents
    [I-D.ietf-ace-oscore-gm-admin].
 
    The same guidelines in Section 8 of [I-D.ietf-ace-oscore-gm-admin]
-   for the Administrator to handle such error identifiers hold.
+   for the Administrator to handle such error identifiers apply.
 
 9.  Security Considerations
 
-   Security considerations are inherited from the ACE framework for
-   Authentication and Authorization [RFC9200] and from the transport
-   profile of ACE specifically used between the Administrator and the
-   Group Manager, such as [RFC9202] or [RFC9203].
+   Security considerations are inherited from the ACE framework
+   [RFC9200] and from the transport profile of ACE specifically used
+   between the Administrator and the Group Manager, such as [RFC9202]
+   and [RFC9203].
 
    The same security considerations from [RFC9594] and
    [I-D.ietf-ace-key-groupcomm-oscore] also apply, with particular
@@ -1012,12 +1033,6 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-ace-
               oscore-gm-admin-17>.
 
-   [I-D.ietf-cbor-edn-literals]
-              Bormann, C., "Concise Diagnostic Notation (CDN)", Work in
-              Progress, Internet-Draft, draft-ietf-cbor-edn-literals-26,
-              15 June 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-cbor-edn-literals-26>.
-
    [I-D.ietf-cbor-packed]
               Bormann, C. and M. Gütschow, "Packed CBOR", Work in
               Progress, Internet-Draft, draft-ietf-cbor-packed-19, 2
@@ -1031,28 +1046,12 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
               coral-06>.
 
-   [I-D.ietf-core-groupcomm-bis]
-              Dijk, E. and M. Tiloca, "Group Communication for the
-              Constrained Application Protocol (CoAP)", Work in
-              Progress, Internet-Draft, draft-ietf-core-groupcomm-bis-
-              18, 10 February 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-core-
-              groupcomm-bis-18>.
-
    [I-D.ietf-core-href]
               Bormann, C. and H. Birkholz, "Constrained Resource
               Identifiers", Work in Progress, Internet-Draft, draft-
               ietf-core-href-30, 21 November 2025,
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
               href-30>.
-
-   [I-D.ietf-core-oscore-groupcomm]
-              Tiloca, M., Selander, G., Palombini, F., Mattsson, J. P.,
-              and R. Höglund, "Group Object Security for Constrained
-              RESTful Environments (Group OSCORE)", Work in Progress,
-              Internet-Draft, draft-ietf-core-oscore-groupcomm-28, 23
-              December 2025, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-oscore-groupcomm-28>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1147,6 +1146,17 @@ Table of Contents
               DOI 10.17487/RFC9594, September 2024,
               <https://www.rfc-editor.org/rfc/rfc9594>.
 
+   [RFC10020] Dijk, E. and M. Tiloca, "Group Communication for the
+              Constrained Application Protocol (CoAP)", RFC 10020,
+              DOI 10.17487/RFC10020, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10020>.
+
+   [RFC10021] Tiloca, M., Selander, G., Palombini, F., Preuß Mattsson,
+              J., and R. Höglund, "Group Object Security for Constrained
+              RESTful Environments (Group OSCORE)", RFC 10021,
+              DOI 10.17487/RFC10021, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10021>.
+
 11.2.  Informative References
 
    [I-D.hartke-t2trg-coral-reef]
@@ -1161,14 +1171,9 @@ Table of Contents
               Mattsson, J. P., Selander, G., Raza, S., Höglund, J.,
               Furuhed, M., and L. Liao, "CBOR Encoded X.509 Certificates
               (C509 Certificates)", Work in Progress, Internet-Draft,
-              draft-ietf-cose-cbor-encoded-cert-19, 11 May 2026,
+              draft-ietf-cose-cbor-encoded-cert-21, 24 September 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-cose-
-              cbor-encoded-cert-19>.
-
-   [IANA.Target.Attributes]
-              IANA, "Target Attributes",
-              <https://www.iana.org/assignments/core-parameters/core-
-              parameters.xhtml#target-attributes>.
+              cbor-encoded-cert-21>.
 
    [RFC5280]  Cooper, D., Santesson, S., Farrell, S., Boeyen, S.,
               Housley, R., and W. Polk, "Internet X.509 Public Key
@@ -1185,14 +1190,20 @@ Table of Contents
               1.3", RFC 9147, DOI 10.17487/RFC9147, April 2022,
               <https://www.rfc-editor.org/rfc/rfc9147>.
 
+   [Target.Attributes]
+              IANA, "Target Attributes",
+              <https://www.iana.org/assignments/core-parameters/core-
+              parameters.xhtml#target-attributes>.
+
 Appendix A.  Shared Item Tables for Packed CBOR
 
    This appendix defines the two shared item tables that the examples in
    this document refer to for using Packed CBOR [I-D.ietf-cbor-packed].
 
-   The application-extension identifier "cri" defined in Section 3.6 of
-   [I-D.ietf-cbor-edn-literals] is used to notate a Concise Diagnostic
-   Notation (CDN) literal for a CRI.
+   The notation cri'X' is used to denote a CRI (reference) corresponding
+   to the URI (reference) X, i.e., a CRI (reference) that can be
+   converted to the URI (reference) X using the procedure defined in
+   Section 6.1 of [I-D.ietf-core-href].
 
 A.1.  Compacting CoRAL Predicates with Packed CBOR
 
@@ -1284,7 +1295,7 @@ A.1.  Compacting CoRAL Predicates with Packed CBOR
      |       | .key_update_check_interval'                           |
      +-------+-------------------------------------------------------+
      | 101   | cri'http://coreapps.org/core.osc.gconf#group_policies |
-     |       | .exp_delta'                                           |
+     |       | .expiration_delta'                                    |
      +-------+-------------------------------------------------------+
      | 102   | cri'http://coreapps.org/core.osc.gconf#as_uri'        |
      +-------+-------------------------------------------------------+
@@ -1310,7 +1321,15 @@ Appendix B.  Document Updates
 
    This section is to be removed before publishing as an RFC.
 
-B.1.  Version -05 to -06
+B.1.  Version -06 to -07
+
+   *  Fixes in the examples.
+
+   *  Updated references.
+
+   *  Clarifications and editorial improvements.
+
+B.2.  Version -05 to -06
 
    *  Removed unnecessary normative language, aligned with draft-ietf-
       ace-oscore-gm-admin.
@@ -1319,7 +1338,7 @@ B.1.  Version -05 to -06
 
    *  Editorial fixes and improvements.
 
-B.2.  Version -04 to -05
+B.3.  Version -04 to -05
 
    *  Use "compacting" instead of "compressing" when referring to Packed
       CBOR.
@@ -1328,13 +1347,13 @@ B.2.  Version -04 to -05
 
    *  Editorial fixes and improvements.
 
-B.3.  Version -03 to -04
+B.4.  Version -03 to -04
 
    *  Updated references.
 
    *  Editorial improvements and fixes.
 
-B.4.  Version -02 to -03
+B.5.  Version -02 to -03
 
    *  Uri-Path and Location-Path as text strings in examples.
 
@@ -1342,7 +1361,7 @@ B.4.  Version -02 to -03
 
    *  Editorial fixes.
 
-B.5.  Version -01 to -02
+B.6.  Version -01 to -02
 
    *  Avoid quotation marks for CBOR simple values.
 
@@ -1363,22 +1382,22 @@ B.5.  Version -01 to -02
 
    *  Editorial improvements.
 
-B.6.  Version -00 to -01
+B.7.  Version -00 to -01
 
    *  Updated reference and introductory text for the CBOR EDN
       application-extension identifier "cri".
 
-B.7.  Version -00
+B.8.  Version -00
 
    *  CoRAL content taken out from draft-ietf-ace-oscore-gm-admin-08.
 
 Acknowledgments
 
-   Most of the content in this document was originally specified in
-   draft-ietf-ace-oscore-gm-admin, which is co-authored also by Peter
-   van der Stok and Francesca Palombini, and where Klaus Hartke
-   contributed in the initial definition of the resource model and
-   interactions using CoRAL.
+   Most of the content in this document was originally specified in the
+   Internet-Draft draft-ietf-ace-oscore-gm-admin, which is co-authored
+   also by Peter van der Stok and Francesca Palombini, and where Klaus
+   Hartke contributed in the initial definition of the resource model
+   and interactions using CoRAL.
 
    The authors sincerely thank Christian Amsüss, Carsten Bormann, and
    Jim Schaad for their comments and feedback.

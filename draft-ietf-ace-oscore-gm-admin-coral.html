@@ -8,25 +8,25 @@
 <meta content="Marco Tiloca" name="author">
 <meta content="Rikard Höglund" name="author">
 <meta content="
-       Group communication for the Constrained Application Protocol (CoAP) can be secured using Group Object Security for Constrained RESTful Environments (Group OSCORE). A Group Manager is responsible to handle the joining of new group members, as well as to manage and distribute the group keying material. The Group Manager can provide a RESTful admin interface that allows an Administrator entity to create and delete OSCORE groups, as well as to retrieve and update their configuration. This document specifies how an Administrator interacts with the admin interface at the Group Manager by using the Constrained RESTful Application Language (CoRAL). The ACE framework for Authentication and Authorization is used to enforce authentication and authorization of the Administrator at the Group Manager. Protocol-specific transport profiles of ACE are used to achieve communication security, proof of possession, and server authentication. 
+       Group communication for the Constrained Application Protocol (CoAP) can be secured using Group Object Security for Constrained RESTful Environments (Group OSCORE). A Group Manager is responsible to handle the joining of new group members, as well as to manage and distribute the group keying material. The Group Manager can also provide a RESTful admin interface that allows an Administrator entity to create and delete OSCORE groups, as well as to retrieve and update their configuration. This document considers the Group Manager based on the Authentication and Authorization for Constrained Environments (ACE) framework and specifies how an Administrator interacts with the admin interface at the Group Manager by using the Constrained RESTful Application Language (CoRAL). The ACE framework is used to enforce authentication and authorization of the Administrator at the Group Manager. Protocol-specific transport profiles of ACE are used to achieve communication security, proof of possession, and server authentication. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-ietf-ace-oscore-gm-admin-coral-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-ace-oscore-gm-admin-coral.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -62,7 +62,6 @@
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -111,7 +110,6 @@
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -176,7 +174,6 @@
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1030,7 +1027,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1045,11 +1042,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">CoRAL Admin Interface for the OSCORE GM</td>
-<td class="right">June 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiloca &amp; Höglund</td>
-<td class="center">Expires 30 December 2026</td>
+<td class="center">Expires 28 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1062,12 +1059,12 @@ svg {
 <dd class="internet-draft">draft-ietf-ace-oscore-gm-admin-coral-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-28" class="published">28 June 2026</time>
+<time datetime="2026-12-25" class="published">25 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-30">30 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-28">28 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1084,7 +1081,7 @@ svg {
 <h1 id="title">Using the Constrained RESTful Application Language (CoRAL) with the Admin Interface for the OSCORE Group Manager</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">Group communication for the Constrained Application Protocol (CoAP) can be secured using Group Object Security for Constrained RESTful Environments (Group OSCORE). A Group Manager is responsible to handle the joining of new group members, as well as to manage and distribute the group keying material. The Group Manager can provide a RESTful admin interface that allows an Administrator entity to create and delete OSCORE groups, as well as to retrieve and update their configuration. This document specifies how an Administrator interacts with the admin interface at the Group Manager by using the Constrained RESTful Application Language (CoRAL). The ACE framework for Authentication and Authorization is used to enforce authentication and authorization of the Administrator at the Group Manager. Protocol-specific transport profiles of ACE are used to achieve communication security, proof of possession, and server authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">Group communication for the Constrained Application Protocol (CoAP) can be secured using Group Object Security for Constrained RESTful Environments (Group OSCORE). A Group Manager is responsible to handle the joining of new group members, as well as to manage and distribute the group keying material. The Group Manager can also provide a RESTful admin interface that allows an Administrator entity to create and delete OSCORE groups, as well as to retrieve and update their configuration. This document considers the Group Manager based on the Authentication and Authorization for Constrained Environments (ACE) framework and specifies how an Administrator interacts with the admin interface at the Group Manager by using the Constrained RESTful Application Language (CoRAL). The ACE framework is used to enforce authentication and authorization of the Administrator at the Group Manager. Protocol-specific transport profiles of ACE are used to achieve communication security, proof of possession, and server authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-discussion-venues">
@@ -1116,7 +1113,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 30 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 28 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1185,7 +1182,7 @@ svg {
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-group-configurations" class="internal xref">Group Configurations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-group-configuration-represe" class="internal xref">Group Configuration Representation</a></p>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-group-configuration-represe" class="internal xref">Group-Configuration Representation</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.1">
                     <p id="section-toc.1-1.5.2.1.2.1.1"><a href="#section-5.1.1" class="auto internal xref">5.1.1</a>.  <a href="#name-configuration-parameters" class="internal xref">Configuration Parameters</a></p>
@@ -1288,25 +1285,28 @@ svg {
             <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-document-updates" class="internal xref">Document Updates</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-version-05-to-06" class="internal xref">Version -05 to -06</a></p>
+                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-version-06-to-07" class="internal xref">Version -06 to -07</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-version-04-to-05" class="internal xref">Version -04 to -05</a></p>
+                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-version-05-to-06" class="internal xref">Version -05 to -06</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
-                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
+                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-version-04-to-05" class="internal xref">Version -04 to -05</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.4">
-                <p id="section-toc.1-1.13.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
+                <p id="section-toc.1-1.13.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.5">
-                <p id="section-toc.1-1.13.2.5.1"><a href="#appendix-B.5" class="auto internal xref">B.5</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+                <p id="section-toc.1-1.13.2.5.1"><a href="#appendix-B.5" class="auto internal xref">B.5</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.6">
-                <p id="section-toc.1-1.13.2.6.1"><a href="#appendix-B.6" class="auto internal xref">B.6</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
+                <p id="section-toc.1-1.13.2.6.1"><a href="#appendix-B.6" class="auto internal xref">B.6</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.7">
-                <p id="section-toc.1-1.13.2.7.1"><a href="#appendix-B.7" class="auto internal xref">B.7</a>.  <a href="#name-version-00" class="internal xref">Version -00</a></p>
+                <p id="section-toc.1-1.13.2.7.1"><a href="#appendix-B.7" class="auto internal xref">B.7</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.8">
+                <p id="section-toc.1-1.13.2.8.1"><a href="#appendix-B.8" class="auto internal xref">B.8</a>.  <a href="#name-version-00" class="internal xref">Version -00</a></p>
 </li>
             </ul>
 </li>
@@ -1325,13 +1325,13 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">The Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> can also be used for group communication <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>, where messages are exchanged between members of a group (e.g., over IP multicast). Applications relying on CoAP can achieve end-to-end security at the application layer by using Object Security for Constrained RESTful Environments (OSCORE) <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and especially Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> in group communication scenarios.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">When group communication for CoAP is protected with Group OSCORE, nodes are required to explicitly join the correct OSCORE group. To this end, a joining node interacts with a Group Manager entity responsible for that group, and it retrieves from the Group Manager the required keying material to securely communicate with other group members using Group OSCORE.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">The method in <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> specifies how nodes can join an OSCORE group through the respective Group Manager. Such a method builds on the ACE framework for Authentication and Authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, so ensuring a secure joining process as well as authentication and authorization of joining nodes (clients) at the Group Manager (resource server).<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">Furthermore, <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> specifies a RESTful admin interface at the Group Manager, which is intended for an Administrator as a separate entity external to the Group Manager and its application. The interface allows the Administrator to create and delete OSCORE groups, as well as to configure and update their configuration.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">This document builds on <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> and specifies how an Administrator interacts with the same RESTful admin interface by using the Constrained RESTful Application Language (CoRAL) <span>[<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span>. Compared to <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, there is no change in the admin interface and its operations, nor in the way the group configurations are organized and represented.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">Interaction examples using Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span> are provided and are expressed in CBOR diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>. <a href="#notation-coral-examples" class="auto internal xref">Section 1.2</a> provides the notation and assumptions used in the examples.<a href="#section-1-6" class="pilcrow">¶</a></p>
-<p id="section-1-7">The ACE framework is used to ensure authentication and authorization of the Administrator (client) at the Group Manager (resource server). In order to achieve communication security, proof of possession, and server authentication, the Administrator and the Group Manager leverage protocol-specific transport profiles of ACE, such as <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> or <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>. These also include possible forthcoming transport profiles that comply with the requirements in <span><a href="https://rfc-editor.org/rfc/rfc9200#appendix-C" class="relref">Appendix C</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-1">The Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> can also be used for group communication <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>, where messages are exchanged between members of a group (e.g., over IP multicast). Applications relying on CoAP can achieve end-to-end security at the application layer by using Object Security for Constrained RESTful Environments (OSCORE) <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and especially Group Object Security for Constrained RESTful Environments (Group OSCORE) <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> in group communication scenarios.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">When group communication for CoAP is protected with Group OSCORE, nodes are required to explicitly join the correct OSCORE group. To this end, a joining node interacts with a Group Manager entity responsible for that group, and it retrieves the required keying material from the Group Manager to securely communicate with other group members using Group OSCORE.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">The method in <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> specifies how nodes can join an OSCORE group through the respective Group Manager. That method builds on the Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, so ensuring a secure joining process as well as authentication and authorization of joining nodes (Clients) at the Group Manager (Resource Server).<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">Furthermore, <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> specifies a RESTful admin interface at the Group Manager that is intended for an Administrator as a separate entity external to the Group Manager and its application. The admin interface allows the Administrator to create and delete OSCORE groups, as well as to configure and update their configuration.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">This document specifies how an Administrator uses the Constrained RESTful Application Language (CoRAL) <span>[<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span> to interact with the RESTful admin interface specified in <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>. No changes are introduced in the admin interface and its operations, or in the way the group configurations are organized and represented.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Interaction examples using Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span> are provided and are expressed in CBOR extended diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span> ("diagnostic notation"). <a href="#notation-coral-examples" class="auto internal xref">Section 1.2</a> provides the notation and assumptions used in the examples.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">The ACE framework is used to ensure authentication and authorization of the Administrator (Client) at the Group Manager (Resource Server). In order to achieve communication security, proof of possession, and server authentication, the Administrator and the Group Manager leverage protocol-specific transport profiles of ACE (e.g., <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> and <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>). These include also possible forthcoming transport profiles that comply with the requirements in <span><a href="https://rfc-editor.org/rfc/rfc9200#appendix-C" class="relref">Appendix C</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <div id="terminology">
 <section id="section-1.1">
         <h3 id="name-terminology">
@@ -1347,40 +1347,40 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
             <p id="section-1.1-3.1.1">Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span>, and CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>.<a href="#section-1.1-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-3.2">
-            <p id="section-1.1-3.2.1">The Constrained RESTful Application Language (CoRAL) <span>[<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span> and Constrained Resource Identifiers (CRIs) <span>[<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#section-1.1-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.2.1">CoRAL <span>[<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span> and Constrained Resource Identifiers (CRIs) <span>[<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#section-1.1-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-3.3">
-            <p id="section-1.1-3.3.1">CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, also in group communication scenarios <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>. These especially include the concepts below:<a href="#section-1.1-3.3.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.3.1">CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, also in group communication scenarios <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>. These especially include the concepts below:<a href="#section-1.1-3.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-3.3.2.1">
-                <p id="section-1.1-3.3.2.1.1">"Application group", as a set of CoAP nodes that share a common set of resources.<a href="#section-1.1-3.3.2.1.1" class="pilcrow">¶</a></p>
+                <p id="section-1.1-3.3.2.1.1">"Application group" as a set of CoAP nodes that share a common set of resources.<a href="#section-1.1-3.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-1.1-3.3.2.2">
-                <p id="section-1.1-3.3.2.2.1">"Security group", as a set of CoAP nodes that share the same security material and use it to protect and verify exchanged messages.<a href="#section-1.1-3.3.2.2.1" class="pilcrow">¶</a></p>
+                <p id="section-1.1-3.3.2.2.1">"Security group" as a set of CoAP nodes that share the same security material and use it to protect and verify exchanged messages.<a href="#section-1.1-3.3.2.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
           <li class="normal" id="section-1.1-3.4">
-            <p id="section-1.1-3.4.1">The security protocols OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. These especially include the concepts below:<a href="#section-1.1-3.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.4.1">The security protocols OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. These especially include the following concepts:<a href="#section-1.1-3.4.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-3.4.2.1">
-                <p id="section-1.1-3.4.2.1.1">Group Manager, as the entity responsible for a set of OSCORE groups where communications among members are secured using Group OSCORE. An OSCORE group is used as the security group for one or many application groups.<a href="#section-1.1-3.4.2.1.1" class="pilcrow">¶</a></p>
+                <p id="section-1.1-3.4.2.1.1">Group Manager, as the entity responsible for a set of OSCORE groups where communications among members are secured using Group OSCORE. An OSCORE group is used as a security group for one or many application groups.<a href="#section-1.1-3.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-1.1-3.4.2.2">
-                <p id="section-1.1-3.4.2.2.1">Authentication credential, as the set of information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of authentication credentials are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-3.4.2.2.1" class="pilcrow">¶</a></p>
+                <p id="section-1.1-3.4.2.2.1">Authentication credential as the information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of formats of authentication credentials are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-3.4.2.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
           <li class="normal" id="section-1.1-3.5">
-            <p id="section-1.1-3.5.1">The ACE framework for Authentication and Authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. The terminology for entities in the considered architecture is defined in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>. In particular, this includes client (C), resource server (RS), and authorization server (AS).<a href="#section-1.1-3.5.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.5.1">The ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. The terminology for entities in the considered architecture is defined in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>. In particular, this includes Client (C), Resource Server (RS), and Authorization Server (AS).<a href="#section-1.1-3.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-3.6">
-            <p id="section-1.1-3.6.1">The management of keying material for groups in ACE <span>[<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> and specifically for OSCORE groups <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>. These include the concept of group-membership resource hosted by the Group Manager. Candidate group members access such a resource to join the OSCORE group, while current group members can access it to retrieve updated keying material.<a href="#section-1.1-3.6.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.6.1">The management of keying material for groups in ACE <span>[<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> and specifically for OSCORE groups <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>. These include the concept of a group-membership resource hosted by the Group Manager that new members access to join the OSCORE group, and that current members can access to retrieve updated keying material.<a href="#section-1.1-3.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-1.1-4">Readers are also expected to be familiar with the terms and concepts used in <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, with particular reference to "Administrator", "group name", "group-collection resource", and "group-configuration resource".<a href="#section-1.1-4" class="pilcrow">¶</a></p>
-<p id="section-1.1-5">Like in <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, this document uses /manage as the url-path of the group-collection resource at the Group Manager when providing examples; implementations can use a different url-path. Building on that, this document uses /manage/GROUPNAME as the url-path of a group-configuration resource; implementations are not required to use this name and can define their own instead.<a href="#section-1.1-5" class="pilcrow">¶</a></p>
-<p id="section-1.1-6">Note that the term "endpoint" is used here following its OAuth definition <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, aimed at denoting resources such as /token and /introspect at the AS, and /authz-info at the RS.  The CoAP definition, which is "[a]n entity participating in the CoAP protocol" <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, is not used in this document.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
+<p id="section-1.1-5">Like in <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, this document uses /manage as the url-path of the group-collection resource at the Group Manager; implementations can use a different url-path. Building on that, this document uses /manage/GROUPNAME as the url-path of the group-configuration resource at the Group Manager that is associated with an OSCORE group with group name GROUPNAME; implementations are not required to use this same construct and can define their own instead.<a href="#section-1.1-5" class="pilcrow">¶</a></p>
+<p id="section-1.1-6">Note that the term "endpoint" is used here following its OAuth definition <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, aimed at denoting resources such as /token and /introspect at the AS and /authz-info at the RS. The CoAP definition, which is "[a]n entity participating in the CoAP protocol" <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, is not used in this document.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="notation-coral-examples">
@@ -1388,7 +1388,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
         <h3 id="name-notation-and-assumptions-in">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-notation-and-assumptions-in" class="section-name selfRef">Notation and Assumptions in Examples</a>
         </h3>
-<p id="section-1.2-1">As per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06#section-2.4" class="relref">Section 2.4</a> of [<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span>, CoRAL expresses Uniform Resource Identifiers (URIs) <span>[<a href="#RFC3986" class="cite xref">RFC3986</a>]</span> as Constrained Resource Identifier (CRI) references <span>[<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">As per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06#section-2.4" class="relref">Section 2.4</a> of [<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span>, CoRAL expresses Uniform Resource Identifiers (URIs) <span>[<a href="#RFC3986" class="cite xref">RFC3986</a>]</span> as CRI references <span>[<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <p id="section-1.2-2">Examples in this document use the following notation.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 <p id="section-1.2-3">When using the CURIE syntax <span>[<a href="#CURIE-20101216" class="cite xref">CURIE-20101216</a>]</span>, the following applies.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -1399,7 +1399,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
             <p id="section-1.2-4.2.1">'core.osc.gconf' stands for http://coreapps.org/core.osc.gconf<a href="#section-1.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-4.3">
-            <p id="section-1.2-4.3.1">'linkformat' stands for http://www.iana.org/assignments/linkformat/<a href="#section-1.2-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-1.2-4.3.1">'linkformat' stands for http://www.iana.org/assignments/linkformat<a href="#section-1.2-4.3.1" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.3.2">
 This URI is to be defined with IANA, together with other URIs that build on it through further path segments, e.g., http://www.iana.org/assignments/linkformat/rt<a href="#section-1.2-4.3.2" class="pilcrow">¶</a></p>
 </li>
@@ -1409,13 +1409,13 @@ This URI is to be defined with IANA, together with other URIs that build on it t
 <li class="normal" id="section-1.2-6.1">
             <p id="section-1.2-6.1.1">The path segment SEG1 is the name of a web link target attribute.<a href="#section-1.2-6.1.1" class="pilcrow">¶</a></p>
 <p id="section-1.2-6.1.2">
-Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span> are expected to be coordinated through the "Target Attributes" registry <span>[<a href="#IANA.Target.Attributes" class="cite xref">IANA.Target.Attributes</a>]</span>.<a href="#section-1.2-6.1.2" class="pilcrow">¶</a></p>
+Names of target attributes used in the CoRE Link Format <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span> are expected to be coordinated through the "Target Attributes" registry <span>[<a href="#Target.Attributes" class="cite xref">Target.Attributes</a>]</span>.<a href="#section-1.2-6.1.2" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-6.2">
             <p id="section-1.2-6.2.1">The path segment SEG2 is the value of the target attribute.<a href="#section-1.2-6.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-1.2-7">The application-extension identifier "cri" defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-cbor-edn-literals-26#section-3.6" class="relref">Section 3.6</a> of [<a href="#I-D.ietf-cbor-edn-literals" class="cite xref">I-D.ietf-cbor-edn-literals</a>]</span> is used to notate a Concise Diagnostic Notation (CDN) literal for a CRI or CRI reference. This format is not expected to be sent over the network.<a href="#section-1.2-7" class="pilcrow">¶</a></p>
+<p id="section-1.2-7">The notation cri'X' is used to denote a CRI (reference) corresponding to the URI (reference) X, i.e., a CRI (reference) that can be converted to the URI (reference) X using the procedure defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-href-30#section-6.1" class="relref">Section 6.1</a> of [<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>. This format is not expected to be sent over the network.<a href="#section-1.2-7" class="pilcrow">¶</a></p>
 <p id="section-1.2-8">Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span> is also used, thus reducing representation size. Examples in this document especially refer to the values from the two shared item tables in <a href="#sec-packed-cbor-tables" class="auto internal xref">Appendix A</a>.<a href="#section-1.2-8" class="pilcrow">¶</a></p>
 <p id="section-1.2-9">Finally, examples in this document consider a Group Manager with address [2001:db8::ab] and use the CoAP Content-Format ID 65087 for the media type "application/coral+cbor".<a href="#section-1.2-9" class="pilcrow">¶</a></p>
 </section>
@@ -1434,7 +1434,7 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-managing-oscore-groups" class="section-name selfRef">Managing OSCORE Groups</a>
         </h3>
 <p id="section-2.1-1">This document uses the same resource model defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-2.1" class="relref">Section 2.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, which is based on a group-collection resource and multiple group-configuration resources.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
-<p id="section-2.1-2">When accessing such resources, the Administrator relies on the same interface defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, for which differences that apply when using CoRAL are compiled in <a href="#interactions" class="auto internal xref">Section 6</a> of this document.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
+<p id="section-2.1-2">When accessing those resources, the Administrator relies on the same interface defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, for which differences that apply when using CoRAL are compiled in <a href="#interactions" class="auto internal xref">Section 6</a> of this document.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="collection-representation">
@@ -1443,7 +1443,7 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
 <a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-collection-representation" class="section-name selfRef">Collection Representation</a>
         </h3>
 <p id="section-2.2-1">A collection of group configurations is represented as a CoRAL document containing the list of corresponding group-configuration resources.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
-<p id="section-2.2-2">Each group configuration is represented as a top-level link element, with the URI of the group-configuration resource as link target and with http://coreapps.org/core.osc.gcoll#item as relation type.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
+<p id="section-2.2-2">Each group configuration is represented as a top-level link element, with the URI of the group-configuration resource as the link target and with http://coreapps.org/core.osc.gcoll#item as the relation type.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="discovery">
@@ -1451,7 +1451,7 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
         <h3 id="name-discovery">
 <a href="#section-2.3" class="section-number selfRef">2.3. </a><a href="#name-discovery" class="section-name selfRef">Discovery</a>
         </h3>
-<p id="section-2.3-1">The Administrator can discover the group-collection resource from a Resource Directory (see, for instance, <span>[<a href="#I-D.hartke-t2trg-coral-reef" class="cite xref">I-D.hartke-t2trg-coral-reef</a>]</span>) or from /.well-known/core, by using the resource type "core.osc.gcoll" registered in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-11.3" class="relref">Section 11.3</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
+<p id="section-2.3-1">The Administrator can discover the group-collection resource from a Resource Directory (see, for instance, <span>[<a href="#I-D.hartke-t2trg-coral-reef" class="cite xref">I-D.hartke-t2trg-coral-reef</a>]</span>) or from the resource /.well-known/core at the Group Manager, by using the resource type "core.osc.gcoll" registered in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-11.3" class="relref">Section 11.3</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
 <p id="section-2.3-2">The Administrator can discover group-configuration resources for the group-collection resource as specified in <a href="#collection-resource-get" class="auto internal xref">Section 6.1</a> and <a href="#collection-resource-fetch" class="auto internal xref">Section 6.2</a> of this document.<a href="#section-2.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1472,7 +1472,7 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
       </h2>
 <p id="section-4-1">All communications between the involved entities rely on CoAP and <span class="bcp14">MUST</span> be secured.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">In particular, communications between the Administrator and the Group Manager leverage protocol-specific transport profiles of ACE to achieve communication security, proof of possession, and server authentication. To this end, the AS may explicitly signal the specific transport profile to use, consistent with requirements and assumptions defined in the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-4-2" class="pilcrow">¶</a></p>
-<p id="section-4-3">With reference to the AS, communications between the Administrator and the AS (/token endpoint) as well as between the Group Manager and the AS (/introspect endpoint) can be secured by different means, for instance using DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> or OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>. Further details on how the AS secures communications (with the Administrator and the Group Manager) depend on the transport profile of ACE used, and they are out of the scope of this document.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-3">With reference to the AS, communications between the Administrator and the AS (/token endpoint) as well as between the Group Manager and the AS (/introspect endpoint) can be secured by different means, for instance using DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> or OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>. Further details on how the AS secures communications (with the Administrator and the Group Manager) depend on the transport profile of ACE used and are out of the scope of this document.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">The Administrator requests access to the Group Manager as per Steps 1-3 in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-4" class="relref">Section 4</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>.<a href="#section-4-4" class="pilcrow">¶</a></p>
 <p id="section-4-5">The Administrator accesses the admin interface at the Group Manager as per Step 4 in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-4" class="relref">Section 4</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, with the difference that administrative operations are not performed as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, but instead as defined in <a href="#interactions" class="auto internal xref">Section 6</a> of this document.<a href="#section-4-5" class="pilcrow">¶</a></p>
 <div id="multiple-administrators-for-the-same-oscore-group">
@@ -1480,8 +1480,8 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
         <h3 id="name-multiple-administrators-for">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-multiple-administrators-for" class="section-name selfRef">Multiple Administrators for the Same OSCORE Group</a>
         </h3>
-<p id="section-4.1-1">What is defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-4.1" class="relref">Section 4.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> also holds for this document, with the following difference.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.1-2">The Administrator performs administrative operations at the Group Manager not as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, but instead as defined in <a href="#interactions" class="auto internal xref">Section 6</a> of this document.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">What is defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-4.1" class="relref">Section 4.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> also applies to this document, with the following difference.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-2">The Administrator does not perform administrative operations at the Group Manager as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, but instead as defined in <a href="#interactions" class="auto internal xref">Section 6</a> of this document.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1495,7 +1495,7 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
 <div id="config-repr">
 <section id="section-5.1">
         <h3 id="name-group-configuration-represe">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-group-configuration-represe" class="section-name selfRef">Group Configuration Representation</a>
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-group-configuration-represe" class="section-name selfRef">Group-Configuration Representation</a>
         </h3>
 <p id="section-5.1-1">The same group configuration representation defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-5.1" class="relref">Section 5.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> is used, as including configuration parameters and status parameters.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
 <div id="config-repr-config-parameters">
@@ -1531,10 +1531,10 @@ Names of target attributes used in Link Format <span>[<a href="#RFC6690" class="
       <h2 id="name-interactions-with-the-group">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-interactions-with-the-group" class="section-name selfRef">Interactions with the Group Manager</a>
       </h2>
-<p id="section-6-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following differences.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies, with the following differences.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6-2.1">
-          <p id="section-6-2.1.1">The Content-Format in messages containing a payload is set to "application/coral+cbor", which is registered in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06#section-7.2" class="relref">Section 7.2</a> of [<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span>.<a href="#section-6-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-6-2.1.1">The Content-Format of messages that convey a payload is set to "application/coral+cbor", which is registered in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06#section-7.2" class="relref">Section 7.2</a> of [<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span>.<a href="#section-6-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-2.2">
           <p id="section-6-2.2.1">The parameters 'sign_params', 'ecdh_params', 'app_groups', and 'group_policies' are referred to as "structured parameters".<a href="#section-6-2.2.1" class="pilcrow">¶</a></p>
@@ -1563,8 +1563,8 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
         </h3>
 <p id="section-6.1-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <p id="section-6.1-2">The Administrator can send a GET request to the group-collection resource, in order to retrieve a list of the existing OSCORE groups at the Group Manager.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
-<p id="section-6.1-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.1" class="relref">Section 6.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
-<p id="section-6.1-4">An example of message exchange is shown below.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.1" class="relref">Section 6.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-4">An example of a message exchange is shown below.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.1-5">
 <pre>
 =&gt; 0.01 GET
@@ -1604,7 +1604,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
         </h3>
 <p id="section-6.2-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <p id="section-6.2-2">The Administrator can send a FETCH request to the group-collection resource, in order to retrieve a list of the existing OSCORE groups that fully match a set of specified filter criteria.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
-<p id="section-6.2-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.2" class="relref">Section 6.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following differences.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.2" class="relref">Section 6.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies, with the following differences.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.2-4.1">
             <p id="section-6.2-4.1.1">The filter criteria are specified in the request payload with top-level link elements, each of which corresponds to an entry of the group configuration (see <a href="#config-repr" class="auto internal xref">Section 5.1</a>), with the exception of non-empty structured parameters.<a href="#section-6.2-4.1.1" class="pilcrow">¶</a></p>
@@ -1616,7 +1616,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
             <p id="section-6.2-4.3.1">With the exception of the 'app_group' element, a valid request <span class="bcp14">MUST NOT</span> include the same element multiple times. Element values are the ones admitted for the corresponding labels in the POST request for creating a group configuration (see <a href="#collection-resource-post" class="auto internal xref">Section 6.3</a>).<a href="#section-6.2-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.2-5">An example of message exchange is shown below.<a href="#section-6.2-5" class="pilcrow">¶</a></p>
+<p id="section-6.2-5">An example of a message exchange is shown below.<a href="#section-6.2-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.2-6">
 <pre>
 =&gt; 0.05 FETCH
@@ -1665,7 +1665,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
         </h3>
 <p id="section-6.3-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <p id="section-6.3-2">The Administrator can send a POST request to the group-collection resource, in order to create a new OSCORE group at the Group Manager.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
-<p id="section-6.3-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.3" class="relref">Section 6.3</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following differences.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.3-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.3" class="relref">Section 6.3</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies, with the following differences.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.3-4.1">
             <p id="section-6.3-4.1.1">In the request payload, each link element corresponds to an entry of the group configuration (see <a href="#config-repr" class="auto internal xref">Section 5.1</a>), with the exception of non-empty structured parameters.<a href="#section-6.3-4.1.1" class="pilcrow">¶</a></p>
@@ -1674,19 +1674,30 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
             <p id="section-6.3-4.2.1">In the request payload, each element of the 'app_groups' array from the status parameters is included as a separate element with name 'app_group'.<a href="#section-6.3-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-4.3">
-            <p id="section-6.3-4.3.1">The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) response if any link element is specified multiple times in the payload of the POST request, with the exception of the 'app_group' link element.<a href="#section-6.3-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-4.3.1">The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) error response if any link element is specified multiple times in the payload of the POST request, with the exception of the 'app_group' link element.<a href="#section-6.3-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-4.4">
-            <p id="section-6.3-4.4.1">The response payload includes one link element for each specified parameter, with the exception of non-empty structured parameters.<a href="#section-6.3-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-4.4.1">The response payload includes one link element for each parameter specified in the response, with the exception of non-empty structured parameters.<a href="#section-6.3-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-4.5">
-            <p id="section-6.3-4.5.1">In the response payload, each element of the 'app_groups' array from the status parameters is included as a separate element with name 'app_group'.<a href="#section-6.3-4.5.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-4.5.1">If the 'app_groups' array from the status parameters is specified in the response, each element of the 'app_groups' array is included in the response payload as a separate element with name 'app_group'.<a href="#section-6.3-4.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-4.6">
-            <p id="section-6.3-4.6.1">If the Administrator performs the registration of the group-membership resource to a Resource Directory on behalf of the Group Manager, then the names of the application groups using the OSCORE group <span class="bcp14">MUST</span> take the values possibly specified by the different 'app_group' link elements in the POST request.<a href="#section-6.3-4.6.1" class="pilcrow">¶</a></p>
+            <p id="section-6.3-4.6.1">If the Administrator performs the registration of the group-membership resource to a Resource Directory on behalf of the Group Manager, then the names of the application groups using the OSCORE group are determined as follows:<a href="#section-6.3-4.6.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.3-4.6.2.1">
+                <p id="section-6.3-4.6.2.1.1">If the response to the POST request specifies 'app_group' link elements, the names of the application groups are the values of those link elements.<a href="#section-6.3-4.6.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.3-4.6.2.2">
+                <p id="section-6.3-4.6.2.2.1">If the response to the POST request does not specify 'app_group' link elements and the POST request specifies 'app_group' link elements, the names of the application groups are the values of the 'app_group' link elements specified in the POST request.<a href="#section-6.3-4.6.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.3-4.6.2.3">
+                <p id="section-6.3-4.6.2.3.1">If 'app_group' link elements are specified neither in the POST request nor in the corresponding response, no names of application groups are specified.<a href="#section-6.3-4.6.2.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
 </li>
         </ul>
-<p id="section-6.3-5">An example of message exchange is shown below.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
+<p id="section-6.3-5">An example of a message exchange is shown below.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.3-6">
 <pre>
 =&gt; 0.02 POST
@@ -1719,7 +1730,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
    [
      [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
      [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-      cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+      cri'coap://[2001:db8::ab]/ace-group/gp4'],
      [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
       cri'coap://as.example.com/token']
    ]
@@ -1734,7 +1745,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
         </h3>
 <p id="section-6.4-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 <p id="section-6.4-2">The Administrator can send a GET request to the group-configuration resource /manage/GROUPNAME associated with an OSCORE group with group name GROUPNAME, in order to retrieve the complete current configuration of that group.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
-<p id="section-6.4-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.4" class="relref">Section 6.4</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following differences.<a href="#section-6.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.4-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.4" class="relref">Section 6.4</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies, with the following differences.<a href="#section-6.4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.4-4.1">
             <p id="section-6.4-4.1.1">The response payload includes one link element for each entry of the group configuration (see <a href="#config-repr" class="auto internal xref">Section 5.1</a>), with the exception of non-empty status parameters.<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
@@ -1743,7 +1754,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
             <p id="section-6.4-4.2.1">Each element of the 'app_groups' array from the status parameters is included as a separate link element with name 'app_group'.<a href="#section-6.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.4-5">An example of message exchange is shown below.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
+<p id="section-6.4-5">An example of a message exchange is shown below.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.4-6">
 <pre>
 =&gt; 0.01 GET
@@ -1757,10 +1768,10 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
 
    [
      [2, 6(26) / item 68 for core.osc.gconf:#hkdf /, 5],
-     [2, 6(-27) / item 69 for core.osc.gconf:#cred_fmt /, 33],
+     [2, 6(-27) / item 69 for core.osc.gconf:#cred_fmt /, 14],
      [2, 6(27) / item 70 for core.osc.gconf:#group_mode /, true],
      [2, 6(-28) / item 71 for core.osc.gconf:#gp_enc_alg /, 10],
-     [2, 6(28) / item 72 for core.osc.gconf:#sign_alg /, -8],
+     [2, 6(28) / item 72 for core.osc.gconf:#sign_alg /, -19],
      [2, 6(29) / item 74 for
       core.osc.gconf:#sign_params.alg_capab.key_type /, 1],
      [2, 6(-30) / item 75 for
@@ -1775,7 +1786,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
      [2, 6(33) / item 82 for
       core.osc.gconf:#ecdh_params.key_type_capab.key_type /, 1],
      [2, 6(-34) / item 83 for
-      core.osc.gconf:#ecdh_params.key_type_capab.curve /, 6],
+      core.osc.gconf:#ecdh_params.key_type_capab.curve /, 4],
      [2, 6(34) / item 84 for core.osc.gconf:#det_req /, false],
      [2, 6(35) / item 86 for core.osc.gconf:#rt /, "core.osc.gconf"],
      [2, 6(-36) / item 87 for core.osc.gconf:#active /, true],
@@ -1783,14 +1794,19 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
      [2, 6(-37) / item 89 for core.osc.gconf:#group_description /,
       "rooms 1 and 2"],
      [2, 6(37) / item 90 for core.osc.gconf:#ace_groupcomm_profile /,
-      "coap_group_oscore_app"],
+      1],
      [2, 6(-38) / item 91 for core.osc.gconf:#max_stale_sets /, 3],
-     [2, 6(38) / item 92 for core.osc.gconf:#exp /, 1360289224],
+     [2, 6(38) / item 92 for core.osc.gconf:#exp /, 1924991999],
      [2, 6(-39) / item 93 for core.osc.gconf:#gid_reuse /, false],
      [2, 6(39) / item 94 for core.osc.gconf:#app_group /, "room 1"],
      [2, 6(39) / item 94 for core.osc.gconf:#app_group /, "room 2"],
      [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-      cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+      cri'coap://[2001:db8::ab]/ace-group/gp4'],
+     [2, 6(42) / item 100 for
+      core.osc.gconf:#group_policies.key_update_check_interval /,
+      3600],
+     [2, 6(-43) / item 101 for
+      core.osc.gconf:#group_policies.expiration_delta /, 0],
      [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
       cri'coap://as.example.com/token']
    ]
@@ -1805,7 +1821,7 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
         </h3>
 <p id="section-6.5-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.5-1" class="pilcrow">¶</a></p>
 <p id="section-6.5-2">The Administrator can send a FETCH request to the group-configuration resource /manage/GROUPNAME associated with an OSCORE group with group name GROUPNAME, in order to retrieve part of the current configuration of that group.<a href="#section-6.5-2" class="pilcrow">¶</a></p>
-<p id="section-6.5-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.5" class="relref">Section 6.5</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following differences.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
+<p id="section-6.5-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.5" class="relref">Section 6.5</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies, with the following differences.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.5-4.1">
             <p id="section-6.5-4.1.1">The request payload includes one link element for each requested configuration parameter or status parameter of the current group configuration (see <a href="#config-repr" class="auto internal xref">Section 5.1</a>). All the specified link elements <span class="bcp14">MUST</span> have the link target with value the CBOR simple value <code>null</code> (0xf6).<a href="#section-6.5-4.1.1" class="pilcrow">¶</a></p>
@@ -1814,12 +1830,12 @@ Editor's note: this should change to using an empty CBOR array or an empty CBOR 
             <p id="section-6.5-4.2.1">The request payload <span class="bcp14">MUST NOT</span> include any link element corresponding to an inner information element of a structured parameter.<a href="#section-6.5-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.5-4.3">
-            <p id="section-6.5-4.3.1">The response payload includes the requested configuration parameters and status parameters, and is formatted like the response payload of a GET request to a group-configuration resource (see <a href="#configuration-resource-get" class="auto internal xref">Section 6.4</a>).<a href="#section-6.5-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-6.5-4.3.1">The response payload includes the requested configuration parameters and status parameters and is formatted like the payload of a 2.05 (Content) response sent in reply to a GET request to a group-configuration resource (see <a href="#configuration-resource-get" class="auto internal xref">Section 6.4</a>).<a href="#section-6.5-4.3.1" class="pilcrow">¶</a></p>
 <p id="section-6.5-4.3.2">
-If the request payload specifies a parameter that is not included in the group configuration, then the response payload <span class="bcp14">MUST NOT</span> include a corresponding link element.<a href="#section-6.5-4.3.2" class="pilcrow">¶</a></p>
+If the request payload specifies a parameter that is not included in the group configuration of the OSCORE group, then the response payload <span class="bcp14">MUST NOT</span> include a corresponding link element.<a href="#section-6.5-4.3.2" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.5-5">An example of message exchange is shown below.<a href="#section-6.5-5" class="pilcrow">¶</a></p>
+<p id="section-6.5-5">An example of a message exchange is shown below.<a href="#section-6.5-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.5-6">
 <pre>
 =&gt; 0.05 FETCH
@@ -1868,10 +1884,21 @@ If the request payload specifies a parameter that is not included in the group c
 <p id="section-6.6-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.6" class="relref">Section 6.6</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds, with the following difference.<a href="#section-6.6-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.6-4.1">
-            <p id="section-6.6-4.1.1">If the Administrator updates the registration of the group-membership resource in the Resource Directory on behalf of the Group Manager, then the names of the application groups using the OSCORE group <span class="bcp14">MUST</span> take the values possibly specified by the different 'app_group' link elements in the POST request.<a href="#section-6.6-4.1.1" class="pilcrow">¶</a></p>
+            <p id="section-6.6-4.1.1">If the Administrator updates the registration of the group-membership resource in the Resource Directory on behalf of the Group Manager, then the names of the application groups using the OSCORE group are determined as follows:<a href="#section-6.6-4.1.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.6-4.1.2.1">
+                <p id="section-6.6-4.1.2.1.1">If the response to the POST request specifies 'app_group' link elements, the names of the application groups are the values of those link elements.<a href="#section-6.6-4.1.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.6-4.1.2.2">
+                <p id="section-6.6-4.1.2.2.1">If the response to the POST request does not specify 'app_group' link elements and the POST request specifies 'app_group' link elements, the names of the application groups are the values of the 'app_group' link elements specified in the POST request.<a href="#section-6.6-4.1.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.6-4.1.2.3">
+                <p id="section-6.6-4.1.2.3.1">If 'app_group' link elements are specified neither in the POST request nor in the corresponding response, no names of application groups are specified.<a href="#section-6.6-4.1.2.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
 </li>
         </ul>
-<p id="section-6.6-5">An example of message exchange is shown below.<a href="#section-6.6-5" class="pilcrow">¶</a></p>
+<p id="section-6.6-5">An example of a message exchange is shown below.<a href="#section-6.6-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.6-6">
 <pre>
 =&gt; 0.02 POST
@@ -1894,7 +1921,7 @@ If the request payload specifies a parameter that is not included in the group c
    [
      [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
      [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-      cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+      cri'coap://[2001:db8::ab]/ace-group/gp4'],
      [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
       cri'coap://as.example.com/token']
    ]
@@ -1905,7 +1932,7 @@ If the request payload specifies a parameter that is not included in the group c
           <h4 id="name-effects-on-joining-nodes">
 <a href="#section-6.6.1" class="section-number selfRef">6.6.1. </a><a href="#name-effects-on-joining-nodes" class="section-name selfRef">Effects on Joining Nodes</a>
           </h4>
-<p id="section-6.6.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.6.1" class="relref">Section 6.6.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.6.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.6.1" class="relref">Section 6.6.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.6.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sssec-effects-overwrite-group-members">
@@ -1913,7 +1940,7 @@ If the request payload specifies a parameter that is not included in the group c
           <h4 id="name-effects-on-the-group-member">
 <a href="#section-6.6.2" class="section-number selfRef">6.6.2. </a><a href="#name-effects-on-the-group-member" class="section-name selfRef">Effects on the Group Members</a>
           </h4>
-<p id="section-6.6.2-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.6.2" class="relref">Section 6.6.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.6.2-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.6.2" class="relref">Section 6.6.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.6.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1938,13 +1965,13 @@ If the request payload specifies a parameter that is not included in the group c
 </li>
             </ul>
 <p id="section-6.7-4.1.3">
-The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) response, if the request payload includes any 'app_group' link element together with any 'app_group_del' and/or 'app_group_add' link element.<a href="#section-6.7-4.1.3" class="pilcrow">¶</a></p>
+The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) error response if the request payload includes any 'app_group' link element together with any 'app_group_del' and/or 'app_group_add' link element.<a href="#section-6.7-4.1.3" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.7-4.2">
-            <p id="section-6.7-4.2.1">The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) response, if the request payload includes no link elements.<a href="#section-6.7-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-6.7-4.2.1">The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) error response if the request payload includes no link elements.<a href="#section-6.7-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.7-4.3">
-            <p id="section-6.7-4.3.1">When the request uses specifically the iPATCH method, the Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) response, if any link element 'app_group_del' and/or 'app_group_add' is included.<a href="#section-6.7-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-6.7-4.3.1">When the request uses specifically the iPATCH method, the Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Request) error response if any link element 'app_group_del' and/or 'app_group_add' is included.<a href="#section-6.7-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.7-4.4">
             <p id="section-6.7-4.4.1">When updating the 'app_groups' status parameter by difference, the Group Manager:<a href="#section-6.7-4.4.1" class="pilcrow">¶</a></p>
@@ -1958,7 +1985,7 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
             </ul>
 </li>
         </ul>
-<p id="section-6.7-5">An example of message exchange is shown below.<a href="#section-6.7-5" class="pilcrow">¶</a></p>
+<p id="section-6.7-5">An example of a message exchange is shown below.<a href="#section-6.7-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-6.7-6">
 <pre>
 =&gt; 0.06 PATCH
@@ -1984,7 +2011,7 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
    [
      [2, 6(36) / item 88 for core.osc.gconf:#group_name /, "gp4"],
      [2, 6(-41) / item 97 for core.osc.gconf:#joining_uri /,
-      cri'coap://[2001:db8::ab]/ace-group/gp4/'],
+      cri'coap://[2001:db8::ab]/ace-group/gp4'],
      [2, 6(43) / item 102 for core.osc.gconf:#as_uri /,
       cri'coap://as.example.com/token']
    ]
@@ -1995,7 +2022,7 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
           <h4 id="name-effects-on-joining-nodes-2">
 <a href="#section-6.7.1" class="section-number selfRef">6.7.1. </a><a href="#name-effects-on-joining-nodes-2" class="section-name selfRef">Effects on Joining Nodes</a>
           </h4>
-<p id="section-6.7.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.7.1" class="relref">Section 6.7.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.7.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.7.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.7.1" class="relref">Section 6.7.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.7.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="effects-on-the-group-members">
@@ -2003,7 +2030,7 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
           <h4 id="name-effects-on-the-group-members">
 <a href="#section-6.7.2" class="section-number selfRef">6.7.2. </a><a href="#name-effects-on-the-group-members" class="section-name selfRef">Effects on the Group Members</a>
           </h4>
-<p id="section-6.7.2-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.7.2" class="relref">Section 6.7.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.7.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.7.2-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.7.2" class="relref">Section 6.7.2</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.7.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2015,13 +2042,13 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
         </h3>
 <p id="section-6.8-1">This operation <span class="bcp14">MUST</span> be supported by the Group Manager.<a href="#section-6.8-1" class="pilcrow">¶</a></p>
 <p id="section-6.8-2">The Administrator can send a DELETE request to the group-configuration resource /manage/GROUPNAME associated with an OSCORE group with group name GROUPNAME, in order to delete that OSCORE group.<a href="#section-6.8-2" class="pilcrow">¶</a></p>
-<p id="section-6.8-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.8" class="relref">Section 6.8</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.8-3" class="pilcrow">¶</a></p>
+<p id="section-6.8-3">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.8" class="relref">Section 6.8</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.8-3" class="pilcrow">¶</a></p>
 <div id="effects-on-the-group-members-1">
 <section id="section-6.8.1">
           <h4 id="name-effects-on-the-group-members-2">
 <a href="#section-6.8.1" class="section-number selfRef">6.8.1. </a><a href="#name-effects-on-the-group-members-2" class="section-name selfRef">Effects on the Group Members</a>
           </h4>
-<p id="section-6.8.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.8.1" class="relref">Section 6.8.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> holds.<a href="#section-6.8.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.8.1-1">The same as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-6.8.1" class="relref">Section 6.8.1</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> applies.<a href="#section-6.8.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2033,32 +2060,21 @@ The Group Manager <span class="bcp14">MUST</span> respond with a 4.00 (Bad Reque
       <h2 id="name-support-of-top-level-link-e">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-support-of-top-level-link-e" class="section-name selfRef">Support of Top-Level Link Elements</a>
       </h2>
-<p id="section-7-1">Consistent with <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, the following holds for the Group Manager.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">Consistent with <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, the following applies for the Group Manager and the Administrator.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7-2.1">
           <p id="section-7-2.1.1">It <span class="bcp14">MUST</span> support the top-level link elements 'ace_groupcomm_profile', 'exp', and 'group_policies' corresponding to the ACE Groupcomm Parameters defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-8" class="relref">Section 8</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span>.<a href="#section-7-2.1.1" class="pilcrow">¶</a></p>
 <p id="section-7-2.1.2">
-This is consistent with what is defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-8" class="relref">Section 8</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> for the Key Distribution Center (KDC), of which the Group Manager defined in <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> is a specific instance.<a href="#section-7-2.1.2" class="pilcrow">¶</a></p>
+For the Group Manager, this is consistent with what is defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-8" class="relref">Section 8</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> for the Key Distribution Center (KDC), of which the Group Manager defined in <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> is a specific instance.<a href="#section-7-2.1.2" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-7-2.2">
-          <p id="section-7-2.2.1">It <span class="bcp14">MUST</span> support the top-level link elements corresponding to all the parameters listed in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, with the exception of 'app_groups_diff' that <span class="bcp14">MUST</span> be supported only if the Group Manager supports the selective update of a group configuration (see <a href="#configuration-resource-patch" class="auto internal xref">Section 6.7</a>).<a href="#section-7-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-7-2.2.1">It <span class="bcp14">MUST</span> support the top-level link elements corresponding to all the parameters listed in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, with the exception of 'conf_filter' and 'app_groups_diff'.<a href="#section-7-2.2.1" class="pilcrow">¶</a></p>
 </li>
-      </ul>
-<p id="section-7-3">The following holds for an Administrator.<a href="#section-7-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7-4.1">
-          <p id="section-7-4.1.1">It <span class="bcp14">MUST</span> support the top-level link elements 'ace_groupcomm_profile', 'exp', and 'group_policies' corresponding to the ACE Groupcomm Parameters defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-8" class="relref">Section 8</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span>.<a href="#section-7-4.1.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-7-2.3">
+          <p id="section-7-2.3.1">It <span class="bcp14">MUST</span> support the top-level link elements 'app_group'.<a href="#section-7-2.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-7-4.2">
-          <p id="section-7-4.2.1">It <span class="bcp14">MUST</span> support the top-level link elements corresponding to all the parameters listed in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>, with the following exceptions.<a href="#section-7-4.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7-4.2.2.1">
-              <p id="section-7-4.2.2.1.1">'conf_filter', which <span class="bcp14">MUST</span> be supported only if the Administrator supports the partial retrieval of a group configuration by filters (see <a href="#configuration-resource-fetch" class="auto internal xref">Section 6.5</a>).<a href="#section-7-4.2.2.1.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-7-4.2.2.2">
-              <p id="section-7-4.2.2.2.1">'app_groups_diff', which <span class="bcp14">MUST</span> be supported only if the Administrator supports the selective update of a group configuration (see <a href="#configuration-resource-patch" class="auto internal xref">Section 6.7</a>).<a href="#section-7-4.2.2.2.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+        <li class="normal" id="section-7-2.4">
+          <p id="section-7-2.4.1">It <span class="bcp14">MUST</span> support the top-level link elements 'app_group_del' and 'app_group_add' if it supports the selective update of a group configuration (see <a href="#configuration-resource-patch" class="auto internal xref">Section 6.7</a>).<a href="#section-7-2.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -2069,7 +2085,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-error-identifiers" class="section-name selfRef">Error Identifiers</a>
       </h2>
 <p id="section-8-1">If the Group Manager sends an error response with Content-Format "application/concise-problem-details+cbor" <span>[<a href="#RFC9290" class="cite xref">RFC9290</a>]</span> as defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-4.1.2" class="relref">Section 4.1.2</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span>, then the 'error-id' field within the Custom Problem Detail entry 'ace-groupcomm-error' takes value from those defined in <span><a href="https://rfc-editor.org/rfc/rfc9594#section-9" class="relref">Section 9</a> of [<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> and in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span>.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">The same guidelines in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> for the Administrator to handle such error identifiers hold.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-2">The same guidelines in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> for the Administrator to handle such error identifiers apply.<a href="#section-8-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-security-considerations">
@@ -2077,7 +2093,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
       <h2 id="name-security-considerations">
 <a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-9-1">Security considerations are inherited from the ACE framework for Authentication and Authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> and from the transport profile of ACE specifically used between the Administrator and the Group Manager, such as <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> or <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-1">Security considerations are inherited from the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> and from the transport profile of ACE specifically used between the Administrator and the Group Manager, such as <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> and <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>.<a href="#section-9-1" class="pilcrow">¶</a></p>
 <p id="section-9-2">The same security considerations from <span>[<a href="#RFC9594" class="cite xref">RFC9594</a>]</span> and <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> also apply, with particular reference to the process of rekeying OSCORE groups.<a href="#section-9-2" class="pilcrow">¶</a></p>
 <p id="section-9-3">The same security considerations from <span>[<a href="#I-D.ietf-ace-oscore-gm-admin" class="cite xref">I-D.ietf-ace-oscore-gm-admin</a>]</span> also apply, as well as the security considerations for CoRAL <span>[<a href="#I-D.ietf-core-coral" class="cite xref">I-D.ietf-core-coral</a>]</span> and Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span>.<a href="#section-9-3" class="pilcrow">¶</a></p>
 </section>
@@ -2113,10 +2129,6 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
         <dd>
 <span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Höglund, R.</span>, <span class="refAuthor">Van der Stok, P.</span>, and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Admin Interface for the OSCORE Group Manager"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-oscore-gm-admin-17</span>, <time datetime="2026-03-26" class="refDate">26 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17">https://datatracker.ietf.org/doc/html/draft-ietf-ace-oscore-gm-admin-17</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.ietf-cbor-edn-literals">[I-D.ietf-cbor-edn-literals]</dt>
-        <dd>
-<span class="refAuthor">Bormann, C.</span>, <span class="refTitle">"Concise Diagnostic Notation (CDN)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cbor-edn-literals-26</span>, <time datetime="2026-06-15" class="refDate">15 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cbor-edn-literals-26">https://datatracker.ietf.org/doc/html/draft-ietf-cbor-edn-literals-26</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="I-D.ietf-cbor-packed">[I-D.ietf-cbor-packed]</dt>
         <dd>
 <span class="refAuthor">Bormann, C.</span> and <span class="refAuthor">M. Gütschow</span>, <span class="refTitle">"Packed CBOR"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cbor-packed-19</span>, <time datetime="2026-02-02" class="refDate">2 February 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cbor-packed-19">https://datatracker.ietf.org/doc/html/draft-ietf-cbor-packed-19</a>&gt;</span>. </dd>
@@ -2125,17 +2137,9 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
         <dd>
 <span class="refAuthor">Amsüss, C.</span> and <span class="refAuthor">T. Fossati</span>, <span class="refTitle">"The Constrained RESTful Application Language (CoRAL)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-coral-06</span>, <time datetime="2024-03-04" class="refDate">4 March 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06">https://datatracker.ietf.org/doc/html/draft-ietf-core-coral-06</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.ietf-core-groupcomm-bis">[I-D.ietf-core-groupcomm-bis]</dt>
-        <dd>
-<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-groupcomm-bis-18</span>, <time datetime="2026-02-10" class="refDate">10 February 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18">https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="I-D.ietf-core-href">[I-D.ietf-core-href]</dt>
         <dd>
 <span class="refAuthor">Bormann, C.</span> and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"Constrained Resource Identifiers"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-href-30</span>, <time datetime="2025-11-21" class="refDate">21 November 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-href-30">https://datatracker.ietf.org/doc/html/draft-ietf-core-href-30</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-core-oscore-groupcomm">[I-D.ietf-core-oscore-groupcomm]</dt>
-        <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Mattsson, J. P.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-oscore-groupcomm-28</span>, <time datetime="2025-12-23" class="refDate">23 December 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28">https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -2206,8 +2210,16 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <span class="refAuthor">Fossati, T.</span> and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"Concise Problem Details for Constrained Application Protocol (CoAP) APIs"</span>, <span class="seriesInfo">RFC 9290</span>, <span class="seriesInfo">DOI 10.17487/RFC9290</span>, <time datetime="2022-10" class="refDate">October 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9290">https://www.rfc-editor.org/rfc/rfc9290</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9594">[RFC9594]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Palombini, F.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Key Provisioning for Group Communication Using Authentication and Authorization for Constrained Environments (ACE)"</span>, <span class="seriesInfo">RFC 9594</span>, <span class="seriesInfo">DOI 10.17487/RFC9594</span>, <time datetime="2024-09" class="refDate">September 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9594">https://www.rfc-editor.org/rfc/rfc9594</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10020">[RFC10020]</dt>
+        <dd>
+<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 10020</span>, <span class="seriesInfo">DOI 10.17487/RFC10020</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10020">https://www.rfc-editor.org/rfc/rfc10020</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10021">[RFC10021]</dt>
+      <dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Preuß Mattsson, J.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="seriesInfo">RFC 10021</span>, <span class="seriesInfo">DOI 10.17487/RFC10021</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10021">https://www.rfc-editor.org/rfc/rfc10021</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2224,11 +2236,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <dd class="break"></dd>
 <dt id="I-D.ietf-cose-cbor-encoded-cert">[I-D.ietf-cose-cbor-encoded-cert]</dt>
         <dd>
-<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-19</span>, <time datetime="2026-05-11" class="refDate">11 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.Target.Attributes">[IANA.Target.Attributes]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"Target Attributes"</span>, <span>&lt;<a href="https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#target-attributes">https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#target-attributes</a>&gt;</span>. </dd>
+<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-21</span>, <time datetime="2026-09-24" class="refDate">24 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC5280">[RFC5280]</dt>
         <dd>
@@ -2239,8 +2247,12 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Wahlstroem, E.</span>, <span class="refAuthor">Erdtman, S.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"CBOR Web Token (CWT)"</span>, <span class="seriesInfo">RFC 8392</span>, <span class="seriesInfo">DOI 10.17487/RFC8392</span>, <time datetime="2018-05" class="refDate">May 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8392">https://www.rfc-editor.org/rfc/rfc8392</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9147">[RFC9147]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Rescorla, E.</span>, <span class="refAuthor">Tschofenig, H.</span>, and <span class="refAuthor">N. Modadugu</span>, <span class="refTitle">"The Datagram Transport Layer Security (DTLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 9147</span>, <span class="seriesInfo">DOI 10.17487/RFC9147</span>, <time datetime="2022-04" class="refDate">April 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9147">https://www.rfc-editor.org/rfc/rfc9147</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="Target.Attributes">[Target.Attributes]</dt>
+      <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"Target Attributes"</span>, <span>&lt;<a href="https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#target-attributes">https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#target-attributes</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2253,7 +2265,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-shared-item-tables-for-pack" class="section-name selfRef">Shared Item Tables for Packed CBOR</a>
       </h2>
 <p id="appendix-A-1">This appendix defines the two shared item tables that the examples in this document refer to for using Packed CBOR <span>[<a href="#I-D.ietf-cbor-packed" class="cite xref">I-D.ietf-cbor-packed</a>]</span>.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">The application-extension identifier "cri" defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-cbor-edn-literals-26#section-3.6" class="relref">Section 3.6</a> of [<a href="#I-D.ietf-cbor-edn-literals" class="cite xref">I-D.ietf-cbor-edn-literals</a>]</span> is used to notate a Concise Diagnostic Notation (CDN) literal for a CRI.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">The notation cri'X' is used to denote a CRI (reference) corresponding to the URI (reference) X, i.e., a CRI (reference) that can be converted to the URI (reference) X using the procedure defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-href-30#section-6.1" class="relref">Section 6.1</a> of [<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 <div id="compacting-coral-predicates-with-packed-cbor">
 <section id="appendix-A.1">
         <h3 id="name-compacting-coral-predicates">
@@ -2415,7 +2427,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">101</td>
-              <td class="text-left" rowspan="1" colspan="1">cri'http://coreapps.org/core.osc.gconf#group_policies <br>       .exp_delta'</td>
+              <td class="text-left" rowspan="1" colspan="1">cri'http://coreapps.org/core.osc.gconf#group_policies <br>       .expiration_delta'</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">102</td>
@@ -2462,32 +2474,32 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-document-updates" class="section-name selfRef">Document Updates</a>
       </h2>
 <p id="appendix-B-1">This section is to be removed before publishing as an RFC.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
-<div id="sec-05-06">
+<div id="sec-06-07">
 <section id="appendix-B.1">
-        <h3 id="name-version-05-to-06">
-<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-version-05-to-06" class="section-name selfRef">Version -05 to -06</a>
+        <h3 id="name-version-06-to-07">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-version-06-to-07" class="section-name selfRef">Version -06 to -07</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-B.1-1.1">
-            <p id="appendix-B.1-1.1.1">Removed unnecessary normative language, aligned with draft-ietf-ace-oscore-gm-admin.<a href="#appendix-B.1-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.1-1.1.1">Fixes in the examples.<a href="#appendix-B.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-B.1-1.2">
             <p id="appendix-B.1-1.2.1">Updated references.<a href="#appendix-B.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-B.1-1.3">
-            <p id="appendix-B.1-1.3.1">Editorial fixes and improvements.<a href="#appendix-B.1-1.3.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.1-1.3.1">Clarifications and editorial improvements.<a href="#appendix-B.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="sec-04-05">
+<div id="sec-05-06">
 <section id="appendix-B.2">
-        <h3 id="name-version-04-to-05">
-<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-version-04-to-05" class="section-name selfRef">Version -04 to -05</a>
+        <h3 id="name-version-05-to-06">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-version-05-to-06" class="section-name selfRef">Version -05 to -06</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-B.2-1.1">
-            <p id="appendix-B.2-1.1.1">Use "compacting" instead of "compressing" when referring to Packed CBOR.<a href="#appendix-B.2-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.2-1.1.1">Removed unnecessary normative language, aligned with draft-ietf-ace-oscore-gm-admin.<a href="#appendix-B.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-B.2-1.2">
             <p id="appendix-B.2-1.2.1">Updated references.<a href="#appendix-B.2-1.2.1" class="pilcrow">¶</a></p>
@@ -2498,92 +2510,110 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
         </ul>
 </section>
 </div>
-<div id="sec-03-04">
+<div id="sec-04-05">
 <section id="appendix-B.3">
-        <h3 id="name-version-03-to-04">
-<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
+        <h3 id="name-version-04-to-05">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-version-04-to-05" class="section-name selfRef">Version -04 to -05</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-B.3-1.1">
-            <p id="appendix-B.3-1.1.1">Updated references.<a href="#appendix-B.3-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.3-1.1.1">Use "compacting" instead of "compressing" when referring to Packed CBOR.<a href="#appendix-B.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-B.3-1.2">
-            <p id="appendix-B.3-1.2.1">Editorial improvements and fixes.<a href="#appendix-B.3-1.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.3-1.2.1">Updated references.<a href="#appendix-B.3-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.3-1.3">
+            <p id="appendix-B.3-1.3.1">Editorial fixes and improvements.<a href="#appendix-B.3-1.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="sec-03-04">
+<section id="appendix-B.4">
+        <h3 id="name-version-03-to-04">
+<a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.4-1.1">
+            <p id="appendix-B.4-1.1.1">Updated references.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.4-1.2">
+            <p id="appendix-B.4-1.2.1">Editorial improvements and fixes.<a href="#appendix-B.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-02-03">
-<section id="appendix-B.4">
+<section id="appendix-B.5">
         <h3 id="name-version-02-to-03">
-<a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
+<a href="#appendix-B.5" class="section-number selfRef">B.5. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-B.4-1.1">
-            <p id="appendix-B.4-1.1.1">Uri-Path and Location-Path as text strings in examples.<a href="#appendix-B.4-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.5-1.1">
+            <p id="appendix-B.5-1.1.1">Uri-Path and Location-Path as text strings in examples.<a href="#appendix-B.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.4-1.2">
-            <p id="appendix-B.4-1.2.1">Updated references.<a href="#appendix-B.4-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.5-1.2">
+            <p id="appendix-B.5-1.2.1">Updated references.<a href="#appendix-B.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.4-1.3">
-            <p id="appendix-B.4-1.3.1">Editorial fixes.<a href="#appendix-B.4-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.5-1.3">
+            <p id="appendix-B.5-1.3.1">Editorial fixes.<a href="#appendix-B.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-01-02">
-<section id="appendix-B.5">
+<section id="appendix-B.6">
         <h3 id="name-version-01-to-02">
-<a href="#appendix-B.5" class="section-number selfRef">B.5. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
+<a href="#appendix-B.6" class="section-number selfRef">B.6. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-B.5-1.1">
-            <p id="appendix-B.5-1.1.1">Avoid quotation marks for CBOR simple values.<a href="#appendix-B.5-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.6-1.1">
+            <p id="appendix-B.6-1.1.1">Avoid quotation marks for CBOR simple values.<a href="#appendix-B.6-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.2">
-            <p id="appendix-B.5-1.2.1">Fixed use of 'linkformat' in the CURIE syntax.<a href="#appendix-B.5-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.2">
+            <p id="appendix-B.6-1.2.1">Fixed use of 'linkformat' in the CURIE syntax.<a href="#appendix-B.6-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.3">
-            <p id="appendix-B.5-1.3.1">Fixed use of CURIEs that result in a URI with the fragment component.<a href="#appendix-B.5-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.3">
+            <p id="appendix-B.6-1.3.1">Fixed use of CURIEs that result in a URI with the fragment component.<a href="#appendix-B.6-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.4">
-            <p id="appendix-B.5-1.4.1">Renamed 'group_title' as 'group_description'.<a href="#appendix-B.5-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.4">
+            <p id="appendix-B.6-1.4.1">Renamed 'group_title' as 'group_description'.<a href="#appendix-B.6-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.5">
-            <p id="appendix-B.5-1.5.1">Status/Configuration "properties" renamed as "parameters".<a href="#appendix-B.5-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.5">
+            <p id="appendix-B.6-1.5.1">Status/Configuration "properties" renamed as "parameters".<a href="#appendix-B.6-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.6">
-            <p id="appendix-B.5-1.6.1">POST (instead of PUT) for overwriting a group-configuration resource.<a href="#appendix-B.5-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.6">
+            <p id="appendix-B.6-1.6.1">POST (instead of PUT) for overwriting a group-configuration resource.<a href="#appendix-B.6-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.7">
-            <p id="appendix-B.5-1.7.1">Remove reference to the abandoned, custom format for error messages.<a href="#appendix-B.5-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.7">
+            <p id="appendix-B.6-1.7.1">Remove reference to the abandoned, custom format for error messages.<a href="#appendix-B.6-1.7.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-B.5-1.8">
-            <p id="appendix-B.5-1.8.1">Editorial improvements.<a href="#appendix-B.5-1.8.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.6-1.8">
+            <p id="appendix-B.6-1.8.1">Editorial improvements.<a href="#appendix-B.6-1.8.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-00-01">
-<section id="appendix-B.6">
+<section id="appendix-B.7">
         <h3 id="name-version-00-to-01">
-<a href="#appendix-B.6" class="section-number selfRef">B.6. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
+<a href="#appendix-B.7" class="section-number selfRef">B.7. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-B.6-1.1">
-            <p id="appendix-B.6-1.1.1">Updated reference and introductory text for the CBOR EDN application-extension identifier "cri".<a href="#appendix-B.6-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.7-1.1">
+            <p id="appendix-B.7-1.1.1">Updated reference and introductory text for the CBOR EDN application-extension identifier "cri".<a href="#appendix-B.7-1.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-00">
-<section id="appendix-B.7">
+<section id="appendix-B.8">
         <h3 id="name-version-00">
-<a href="#appendix-B.7" class="section-number selfRef">B.7. </a><a href="#name-version-00" class="section-name selfRef">Version -00</a>
+<a href="#appendix-B.8" class="section-number selfRef">B.8. </a><a href="#name-version-00" class="section-name selfRef">Version -00</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-B.7-1.1">
-            <p id="appendix-B.7-1.1.1">CoRAL content taken out from draft-ietf-ace-oscore-gm-admin-08.<a href="#appendix-B.7-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.8-1.1">
+            <p id="appendix-B.8-1.1.1">CoRAL content taken out from draft-ietf-ace-oscore-gm-admin-08.<a href="#appendix-B.8-1.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2595,7 +2625,7 @@ This is consistent with what is defined in <span><a href="https://rfc-editor.org
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">Most of the content in this document was originally specified in draft-ietf-ace-oscore-gm-admin, which is co-authored also by Peter van der Stok and Francesca Palombini, and where Klaus Hartke contributed in the initial definition of the resource model and interactions using CoRAL.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">Most of the content in this document was originally specified in the Internet-Draft draft-ietf-ace-oscore-gm-admin, which is co-authored also by Peter van der Stok and Francesca Palombini, and where Klaus Hartke contributed in the initial definition of the resource model and interactions using CoRAL.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <p id="appendix-C-2">The authors sincerely thank <span class="contact-name">Christian Amsüss</span>, <span class="contact-name">Carsten Bormann</span>, and <span class="contact-name">Jim Schaad</span> for their comments and feedback.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <p id="appendix-C-3">This work was supported by the Sweden's Innovation Agency VINNOVA within the EUREKA CELTIC-NEXT projects CRITISEC and CYPRESS; and by the H2020 project SIFIS-Home (Grant agreement 952652).<a href="#appendix-C-3" class="pilcrow">¶</a></p>
 </section>
